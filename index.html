@@ -30,6 +30,7 @@
   <script src="inmuebles.js" defer></script>
   <script src="portal.js" defer></script>
   <script src="media.js" defer></script>
+  <script src="visita-virtual.js" defer></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -470,6 +471,37 @@
           <button type="button" class="galeria-flecha galeria-flecha-siguiente" id="galeria-siguiente" aria-label="Foto siguiente">›</button>
           <div class="galeria-puntos" id="galeria-puntos"></div>
         </div>
+      </div>
+    </section>
+
+    <section class="section visita" id="visita-virtual" aria-labelledby="visita-title">
+      <div class="shell">
+        <div class="section-heading">
+          <span class="heading-rule" aria-hidden="true"></span>
+          <h2 id="visita-title">Visita virtual</h2>
+          <p>Recorre el inmueble desde tu celular, estés donde estés: arrastra con el dedo para mirar alrededor y toca los puntos para pasar de un espacio a otro. Cada inmueble de ROCA en Popayán, Cauca, puede tener su propia visita virtual con fotos 360.</p>
+        </div>
+        <div class="visita-marco" id="visita-marco" tabindex="0" role="application" aria-label="Visor de visita virtual: arrastra para mirar alrededor">
+          <canvas id="visita-lienzo"></canvas>
+          <div class="visita-info">
+            <strong id="visita-espacio">Sala</strong>
+            <span id="visita-descripcion"></span>
+            <em class="visita-insignia" id="visita-ejemplo">Ejemplo</em>
+          </div>
+          <div class="visita-puntos" id="visita-puntos"></div>
+          <p class="visita-estado" id="visita-estado" role="status"></p>
+          <p class="visita-ayuda" aria-hidden="true">👆 Arrastra para mirar alrededor</p>
+          <div class="visita-controles">
+            <button type="button" id="visita-anterior" aria-label="Espacio anterior">‹</button>
+            <button type="button" id="visita-zoom-menos" aria-label="Alejar">−</button>
+            <button type="button" id="visita-centrar" aria-label="Centrar la vista">◎</button>
+            <button type="button" id="visita-zoom-mas" aria-label="Acercar">+</button>
+            <button type="button" id="visita-pantalla-completa" aria-label="Pantalla completa">⛶</button>
+            <button type="button" id="visita-siguiente" aria-label="Espacio siguiente">›</button>
+          </div>
+        </div>
+        <div class="visita-miniaturas" id="visita-miniaturas" aria-label="Espacios de la visita virtual"></div>
+        <p class="visita-nota">Esta es una visita de ejemplo. ¿Quieres la visita virtual de un inmueble en venta o arriendo, o que armemos la de tu casa, apartamento o local para arrendarlo más rápido? <a href="https://wa.me/573118314902?text=Hola%20ROCA,%20quiero%20informaci%C3%B3n%20sobre%20la%20visita%20virtual%20de%20un%20inmueble.">Escríbenos por WhatsApp</a>.</p>
       </div>
     </section>
 

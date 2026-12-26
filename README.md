@@ -63,6 +63,35 @@ de ancho y menos de 300 KB cada una. Las actuales de casa,
 apartamento y lote son **ejemplos** hasta que lleguen las
 fotos reales de Drive.
 
+## Visita virtual con fotos
+
+La sección «Visita virtual» deja recorrer un inmueble arrastrando
+la foto con el dedo, con puntos para pasar de un espacio a otro,
+zoom y pantalla completa. El visor es propio (`visita-virtual.js`,
+sin librerías) y acepta dos tipos de foto:
+
+- **360 de verdad:** foto equirectangular (2:1, ej. 4096×2048)
+  por espacio. Se toma con cámara 360 o con celular Android en
+  modo «Foto esférica». Da la vuelta completa, como las visitas
+  de los museos.
+- **Panorámica normal:** el modo «Panorámica» de cualquier
+  celular. Arrastre de lado a lado; no cubre techo ni piso.
+
+**Paso a paso para Efrain:**
+
+1. En el inmueble, párate en el centro de cada espacio (sala,
+   cocina, habitaciones, baño, patio), con buena luz y puertas
+   abiertas. Toma una foto por espacio, sin personas.
+2. Pásame las fotos (WhatsApp o Google Drive) diciéndome qué
+   espacio es cada una y en qué orden se recorre la casa.
+3. Yo las optimizo, las guardo en `media/visita/`, las monto en
+   la lista `VISITA_VIRTUAL_ROCA` de `visita-virtual.js` con los
+   puntos sobre las puertas, verifico y publico.
+
+La demo actual usa fotos de ejemplo de Pexels (licencia libre),
+marcadas «Ejemplo»: no son inmuebles de ROCA. Detalle y créditos
+en `docs/visita-virtual.md`.
+
 ## Estructura
 
 - `index.html` — página completa (buscador, resultados, secciones)
@@ -70,6 +99,8 @@ fotos reales de Drive.
 - `inmuebles.js` — datos de inmuebles (editable)
 - `portal.js` — buscador, filtros, tarjetas, favoritos y fichas
 - `media.js` — galería de fotos (slides); lista editable `GALERIA_ROCA`
+- `visita-virtual.js` — visor de visita virtual; lista editable `VISITA_VIRTUAL_ROCA`
+- `media/visita/` — fotos de la visita virtual (360 o panorámicas)
 - `media/` — video corto de ROCA y su portada; fotos en `media/galeria/`
 - `site.js` — año del pie, respaldo de la foto de portada y PWA
 - `manifest.webmanifest`, `service-worker.js` — app instalable
