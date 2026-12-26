@@ -1,0 +1,69 @@
+# rocaic — Portal web de ROCA Inmobiliaria & Constructora
+
+Página web tipo portal de inmuebles para ROCA en Popayán, Cauca:
+buscador Comprar/Arrendar, filtros, tarjetas, fichas con galería,
+favoritos y contacto directo por WhatsApp. Incluye además las
+secciones de administración de arriendos (10 % + 3 % opcional),
+contratos de arrendamiento ($50.000 / $80.000 COP), servicios,
+nosotros, zonas y contacto.
+
+- **Repositorio:** `efrainpop/rocaic`
+- **URL pública (GitHub Pages):** https://efrainpop.github.io/rocaic/
+- **Web principal actual:** https://roca-popayan.netlify.app
+- El mismo código sirve en GitHub Pages y en Netlify (rutas
+  relativas, sin librerías externas).
+
+## Cómo editar los inmuebles
+
+Todos los inmuebles viven en **`inmuebles.js`**. Cada inmueble es
+un bloque `{ ... }` dentro de la lista `INMUEBLES`, con campos:
+`id`, `titulo`, `operacion` (`venta`/`arriendo`), `tipo`
+(`casa`/`apartamento`/`local`/`lote`), `zona`, `precio` (número
+en COP o `null`), `habitaciones`, `banos`, `area` (m²),
+`descripcion`, `fotos`, `destacado` y `estado`.
+
+Los 6 inmuebles actuales son **ejemplos** marcados como tal.
+Para publicar inmuebles reales:
+
+1. Descarga las fotos desde la carpeta de Google Drive.
+2. Guárdalas en **`img/inmuebles/`** con nombres cortos, sin
+   espacios ni tildes. Ejemplo: `img/inmuebles/casa-norte-1.jpg`.
+3. Copia un bloque de ejemplo en `inmuebles.js`, pégalo en la
+   lista y cambia los datos y las rutas de `fotos`
+   (la primera foto es la portada de la tarjeta).
+4. Borra los bloques de ejemplo cuando ya estén los reales.
+
+Cada ficha se puede compartir con un enlace tipo
+`?inmueble=id-del-inmueble`.
+
+## Estructura
+
+- `index.html` — página completa (buscador, resultados, secciones)
+- `styles.css` — estilos con los colores y tipografías de ROCA
+- `inmuebles.js` — datos de inmuebles (editable)
+- `portal.js` — buscador, filtros, tarjetas, favoritos y fichas
+- `site.js` — año del pie y respaldo de la foto de portada
+- `img/` — logo, portada e imágenes; fotos reales en `img/inmuebles/`
+- `fonts/`, `icons.svg` — tipografías e íconos propios
+- `portafolio.pdf` — portafolio corto descargable
+- `netlify.toml` — configuración para cuando se despliegue en Netlify
+
+## Publicación
+
+**GitHub Pages (gratis):** en el repositorio `rocaic`,
+Settings → Pages → Source: *Deploy from a branch*, Branch:
+`main`, carpeta `/ (root)`. La página queda en
+https://efrainpop.github.io/rocaic/ .
+
+**Netlify (después):** conectar este mismo repositorio al sitio
+`roca-popayan` de Netlify para que cada cambio se publique
+también en https://roca-popayan.netlify.app , conservando el
+snippet de Google Analytics ya instalado allí.
+
+## Contacto
+
+- WhatsApp: +57 311 831 4902
+- Llamadas: +57 324 632 6167
+- Dirección: Cl. 75 Nte. #5-41, Rincón de la Aldea, Popayán, Cauca
+- Horario: lunes a viernes 8:00 a. m.–12:00 m. y 2:00–6:00 p. m.;
+  sábados 9:00 a. m.–12:00 m.
