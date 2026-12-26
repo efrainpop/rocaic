@@ -912,3 +912,16 @@ img { display: block; max-width: 100%; }
 @media (min-width: 1024px) {
   .property-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
+
+/* Botón «Instalar app» (PWA): discreto, en el pie de página. */
+.install-app {
+  background: var(--blue);
+  border: 0;
+  border-radius: 999px;
+  color: var(--white);
+  cursor: pointer;
+  font: 600 0.95rem var(--body-font);
+  padding: 0.55rem 1.1rem;
+}
+.install-app:hover { background: var(--blue-dark); }
+.install-help { color: var(--muted); font-size: 0.9rem; }

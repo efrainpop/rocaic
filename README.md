@@ -42,7 +42,9 @@ Cada ficha se puede compartir con un enlace tipo
 - `styles.css` — estilos con los colores y tipografías de ROCA
 - `inmuebles.js` — datos de inmuebles (editable)
 - `portal.js` — buscador, filtros, tarjetas, favoritos y fichas
-- `site.js` — año del pie y respaldo de la foto de portada
+- `site.js` — año del pie, respaldo de la foto de portada y PWA
+- `manifest.webmanifest`, `service-worker.js` — app instalable
+- `img/icono-192.png`, `img/icono-512.png` — iconos de la app
 - `img/` — logo, portada e imágenes; fotos reales en `img/inmuebles/`
 - `fonts/`, `icons.svg` — tipografías e íconos propios
 - `portafolio.pdf` — portafolio corto descargable
@@ -59,6 +61,24 @@ https://efrainpop.github.io/rocaic/ .
 `roca-popayan` de Netlify para que cada cambio se publique
 también en https://roca-popayan.netlify.app , conservando el
 snippet de Google Analytics ya instalado allí.
+
+## App instalable (PWA)
+
+La página se puede instalar como app en el celular, gratis y sin
+Play Store ni App Store. Al abrirla instalada se ve a pantalla
+completa, con el logo de ROCA, y funciona sin internet con la
+última copia guardada.
+
+**Android (Chrome):** abre https://efrainpop.github.io/rocaic/ ,
+toca el botón **«Instalar app»** al final de la página (o el menú
+⋮ → *Instalar aplicación*) y confirma.
+
+**iPhone (Safari):** abre la página, toca **Compartir** y luego
+**«Añadir a pantalla de inicio»**.
+
+Al publicar cambios importantes de la página, sube la versión de
+la caché en `service-worker.js` (constante `CACHE`) para que los
+celulares con la app instalada reciban la versión nueva.
 
 ## Contacto
 

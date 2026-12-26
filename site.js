@@ -8,3 +8,45 @@ heroImage.addEventListener('error', useLocalImage, { once: true });
 if (heroImage.complete && heroImage.naturalWidth === 0) {
   useLocalImage();
 }
+
+// App instalable (PWA): registro del service worker y botón «Instalar app».
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('service-worker.js').catch(() => {});
+  });
+}
+
+const installButton = document.querySelector('#install-app');
+const installHelp = document.querySelector('#install-help');
+const isStandalone = window.matchMedia('(display-mode: standalone)').matches
+  || window.navigator.standalone === true;
+const isIOS = /iphone|ipad|ipod/i.test(window.navigator.userAgent);
+let deferredInstallPrompt = null;
+
+if (installButton && !isStandalone) {
+  window.addEventListener('beforeinstallprompt', (event) => {
+    event.preventDefault();
+    deferredInstallPrompt = event;
+    installButton.hidden = false;
+  });
+
+  if (isIOS) {
+    installButton.hidden = false;
+  }
+
+  installButton.addEventListener('click', async () => {
+    if (deferredInstallPrompt) {
+      deferredInstallPrompt.prompt();
+      const choice = await deferredInstallPrompt.userChoice;
+      deferredInstallPrompt = null;
+      if (choice.outcome === 'accepted') installButton.hidden = true;
+    } else if (isIOS && installHelp) {
+      installHelp.hidden = !installHelp.hidden;
+    }
+  });
+
+  window.addEventListener('appinstalled', () => {
+    installButton.hidden = true;
+    if (installHelp) installHelp.hidden = true;
+  });
+}
