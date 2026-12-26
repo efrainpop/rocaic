@@ -1,7 +1,7 @@
 // App instalable (PWA) de ROCA Inmobiliaria & Constructora, Popayán, Cauca.
 // Rutas relativas: sirve igual en GitHub Pages (/rocaic/) y en Netlify (raíz).
 // Al publicar cambios importantes, sube la versión de la caché.
-const CACHE = 'rocaic-2026-12-26-v3';
+const CACHE = 'rocaic-2026-12-26-v4';
 
 const APP_SHELL = [
   './',
@@ -10,6 +10,10 @@ const APP_SHELL = [
   'site.js',
   'inmuebles.js',
   'portal.js',
+  'media.js',
+  // Solo la portada del video (liviana). El MP4 NO va en caché:
+  // pesa varios MB y se descarga solo al tocar play.
+  'media/roca-arriendos-portada.jpg',
   'manifest.webmanifest',
   'icons.svg',
   'fonts/bricolage-grotesque.woff2',
@@ -48,6 +52,8 @@ self.addEventListener('fetch', (event) => {
 
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
+  // Los videos nunca se guardan en caché (pesan mucho).
+  if (/\.(mp4|webm|mov)$/i.test(url.pathname)) return;
 
   const isHTML = request.mode === 'navigate'
     || (request.headers.get('accept') || '').includes('text/html');

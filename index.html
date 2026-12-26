@@ -29,6 +29,7 @@
   <script src="site.js" defer></script>
   <script src="inmuebles.js" defer></script>
   <script src="portal.js" defer></script>
+  <script src="media.js" defer></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -433,6 +434,42 @@
           <p>[Sectores y barrios por confirmar]</p>
         </div>
         <a class="text-link" href="https://wa.me/573118314902?text=Hola,%20quiero%20consultar%20si%20atienden%20mi%20barrio%20en%20Popay%C3%A1n.">Consultar por mi barrio <svg class="icon" aria-hidden="true"><use href="icons.svg#arrow"/></svg></a>
+      </div>
+    </section>
+
+    <section class="section video-roca" id="video" aria-labelledby="video-title">
+      <div class="shell video-layout">
+        <div class="video-copy">
+          <div class="section-heading">
+            <span class="heading-rule" aria-hidden="true"></span>
+            <h2 id="video-title">Conoce ROCA en video</h2>
+            <p>En 30 segundos te contamos cómo administramos tu arriendo en Popayán, Cauca: 10 % de administración y 3 % opcional de aseguradora.</p>
+          </div>
+          <a class="button button-primary" href="https://wa.me/573118314902?text=Hola%20ROCA,%20vi%20el%20video%20y%20quiero%20informaci%C3%B3n%20sobre%20administraci%C3%B3n%20de%20arriendos."><svg class="icon" aria-hidden="true"><use href="icons.svg#whatsapp"/></svg> Escríbenos por WhatsApp</a>
+        </div>
+        <div class="video-frame">
+          <!-- Video corto: preload="none" = no descarga nada hasta tocar play. -->
+          <video controls preload="none" playsinline poster="media/roca-arriendos-portada.jpg" width="720" height="1280" aria-label="Video corto de ROCA sobre administración de arriendos en Popayán">
+            <source src="media/roca-arriendos.mp4" type="video/mp4">
+            Tu navegador no puede reproducir este video. Escríbenos por WhatsApp al +57 311 831 4902.
+          </video>
+        </div>
+      </div>
+    </section>
+
+    <section class="section galeria" id="galeria" aria-labelledby="galeria-title">
+      <div class="shell">
+        <div class="section-heading">
+          <span class="heading-rule" aria-hidden="true"></span>
+          <h2 id="galeria-title">Galería ROCA</h2>
+          <p>Desliza para ver las fotos. Pronto aquí estarán los inmuebles reales de Popayán, Cauca.</p>
+        </div>
+        <div class="galeria-carrusel">
+          <div class="galeria-pista" id="galeria-pista" aria-label="Carrusel de fotos de ROCA"></div>
+          <button type="button" class="galeria-flecha galeria-flecha-anterior" id="galeria-anterior" aria-label="Foto anterior">‹</button>
+          <button type="button" class="galeria-flecha galeria-flecha-siguiente" id="galeria-siguiente" aria-label="Foto siguiente">›</button>
+          <div class="galeria-puntos" id="galeria-puntos"></div>
+        </div>
       </div>
     </section>
 

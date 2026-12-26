@@ -36,12 +36,41 @@ Para publicar inmuebles reales:
 Cada ficha se puede compartir con un enlace tipo
 `?inmueble=id-del-inmueble`.
 
+## Video corto y galería de fotos (slides)
+
+**Video («Conoce ROCA en video»):** el video vive en
+`media/roca-arriendos.mp4` con su portada
+`media/roca-arriendos-portada.jpg`. No se descarga hasta que la
+persona toca play (`preload="none"`), para no gastar datos.
+Para agregar o cambiar un video corto:
+
+1. Graba vertical (9:16), ideal menos de 60 segundos.
+2. Comprímelo antes de subirlo: máximo 720×1280 y ojalá menos
+   de 3 MB. Con ffmpeg, por ejemplo:
+   `ffmpeg -i video.mp4 -vf scale=720:1280 -c:v libx264 -crf 28 -maxrate 520k -bufsize 1040k -c:a aac -b:a 80k -movflags +faststart media/nuevo.mp4`
+3. Guarda el MP4 y una portada JPG (máx. 720×1280, menos de
+   150 KB) en la carpeta **`media/`**, nombres sin espacios ni
+   tildes, y actualiza el bloque `<video>` en `index.html`.
+4. El MP4 **no** va en la caché offline del service worker
+   (pesa mucho); solo la portada.
+
+**Galería («Galería ROCA»):** carrusel deslizable con flechas,
+puntos y avance automático que se pausa al tocar. Las fotos se
+editan en un solo lugar: la lista `GALERIA_ROCA` al inicio de
+**`media.js`** (instrucciones en español ahí mismo). Guarda las
+fotos reales en `media/galeria/`, horizontales, máximo 1600 px
+de ancho y menos de 300 KB cada una. Las actuales de casa,
+apartamento y lote son **ejemplos** hasta que lleguen las
+fotos reales de Drive.
+
 ## Estructura
 
 - `index.html` — página completa (buscador, resultados, secciones)
 - `styles.css` — estilos con los colores y tipografías de ROCA
 - `inmuebles.js` — datos de inmuebles (editable)
 - `portal.js` — buscador, filtros, tarjetas, favoritos y fichas
+- `media.js` — galería de fotos (slides); lista editable `GALERIA_ROCA`
+- `media/` — video corto de ROCA y su portada; fotos en `media/galeria/`
 - `site.js` — año del pie, respaldo de la foto de portada y PWA
 - `manifest.webmanifest`, `service-worker.js` — app instalable
 - `img/icono-192.png`, `img/icono-512.png` — iconos de la app
