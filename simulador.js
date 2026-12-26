@@ -146,7 +146,7 @@
         detalle: "canon de referencia $" + propios.canonReferencia.toLocaleString("es-CO") +
           ", mezclado 50/50 con la base simulada" +
           (propios.vigencia === "actual"
-            ? "; disponibilidad del inmueble de referencia por confirmar"
+            ? "; canon de referencia sin disponibilidad, no es oferta vigente"
             : "; no es precio vigente"),
         fraccion: 0
       });
@@ -207,11 +207,11 @@
         amplitudRangoPct: Math.round(amplitud * 100),
         ajusteTotalPct: Math.round(ajusteTotal * 100),
         fuente: fuenteDatos === "propios-actuales"
-          ? "Datos propios ROCA, canon confirmado 2026-12-26 (" + propios.registros + " registro(s)); disponibilidad por confirmar"
+          ? "Datos propios ROCA, canon de referencia confirmado 2026-12-26 (" + propios.registros + " registro(s)); sin disponibilidad, no oferta vigente"
           : fuenteDatos === "propios-historicos"
             ? "Datos propios ROCA, fichas 2024 (" + propios.registros + " registro(s)); no precio vigente"
             : fuenteDatos === "propios-actuales+simulados"
-              ? "Datos propios ROCA, canon confirmado 2026-12-26 (" + propios.registros + " registro(s)) + datos simulados"
+              ? "Datos propios ROCA, canon de referencia confirmado 2026-12-26 sin disponibilidad (" + propios.registros + " registro(s)) + datos simulados; no oferta vigente"
               : fuenteDatos === "propios-historicos+simulados"
                 ? "Datos propios ROCA 2024 (" + propios.registros + " registro(s)) + datos simulados"
                 : "Datos simulados de demostración"

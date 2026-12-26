@@ -5,7 +5,7 @@
 // exactas, fotos ni documentos personales.
 //
 // OJO: precioActual = canon confirmado por Efrain el 2026-12-26 (casa
-// María Occidente); disponibilidad por confirmar, no afirma que esté libre.
+// María Occidente); sin disponibilidad: canon de referencia, no oferta vigente.
 // precioHistorico = fichas 2024, NO precios vigentes: referencia histórica
 // marcada con fecha. Si hay canon actual del mismo tipo, manda el actual.
 (function (global) {
@@ -13,7 +13,7 @@
   var DATOS_PROPIOS = {
     version: "propios-2026-12-26",
     fuente: "ROCA Inmobiliaria & Constructora, fichas internas",
-    aviso: "Datos propios ROCA: cánones actuales 2026-12-26 (disponibilidad por confirmar) y fichas históricas 2024",
+    aviso: "Datos propios ROCA: cánones de referencia 2026-12-26 sin disponibilidad (no oferta vigente) y fichas históricas 2024",
     registros: [
       {
         ciudad: "Popayán",
@@ -64,7 +64,7 @@
         nota: "Local 3 m × 5 m. Precio histórico, no vigente."
       },
       // Unidades casa María Occidente: canon actual confirmado por Efrain
-      // el 2026-12-26. Disponibilidad por confirmar en las 4 unidades.
+      // el 2026-12-26. Sin disponibilidad en las 4 unidades; canon de referencia, no oferta vigente.
       {
         ciudad: "Popayán",
         zonaGeneral: "María Occidente, vía principal",
@@ -73,10 +73,10 @@
         habitaciones: 0,
         banos: 1,
         precioActual: 700000,
-        disponibilidad: "por confirmar",
+        disponibilidad: "sin disponibilidad",
         fecha: "2026-12-26",
         fuente: "ROCA, canon confirmado 2026-12-26",
-        nota: "Local tienda 20 m². Canon $700.000 confirmado; disponibilidad por confirmar."
+        nota: "Local tienda 20 m². Canon $700.000 confirmado; sin disponibilidad; canon de referencia, no oferta vigente."
       },
       {
         ciudad: "Popayán",
@@ -86,10 +86,10 @@
         habitaciones: 0,
         banos: 1,
         precioActual: 700000,
-        disponibilidad: "por confirmar",
+        disponibilidad: "sin disponibilidad",
         fecha: "2026-12-26",
         fuente: "ROCA, canon confirmado 2026-12-26",
-        nota: "Local peluquería 20 m². Canon $700.000 confirmado; disponibilidad por confirmar."
+        nota: "Local peluquería 20 m². Canon $700.000 confirmado; sin disponibilidad; canon de referencia, no oferta vigente."
       },
       {
         ciudad: "Popayán",
@@ -99,10 +99,10 @@
         habitaciones: 3,
         banos: 1,
         precioActual: 730000,
-        disponibilidad: "por confirmar",
+        disponibilidad: "sin disponibilidad",
         fecha: "2026-12-26",
         fuente: "ROCA, canon confirmado 2026-12-26",
-        nota: "Apartamento 1 piso, 3 habitaciones. Canon $730.000 confirmado; área y disponibilidad por confirmar."
+        nota: "Apartamento 1 piso, 3 habitaciones. Canon $730.000 confirmado; área y sin disponibilidad; canon de referencia, no oferta vigente."
       },
       {
         ciudad: "Popayán",
@@ -112,10 +112,10 @@
         habitaciones: 4,
         banos: null,
         precioActual: 780000,
-        disponibilidad: "por confirmar",
+        disponibilidad: "sin disponibilidad",
         fecha: "2026-12-26",
         fuente: "ROCA, canon confirmado 2026-12-26",
-        nota: "Apartamento 2 piso, 4 habitaciones. Canon $780.000 confirmado; baños, área y disponibilidad por confirmar."
+        nota: "Apartamento 2 piso, 4 habitaciones. Canon $780.000 confirmado; baños, área y sin disponibilidad; canon de referencia, no oferta vigente."
       }
     ],
     // Referencias excluidas del cálculo de arriendo, solo trazabilidad:
