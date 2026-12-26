@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="es-CO">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Simulador de arriendo | ROCA Inmobiliaria &amp; Constructora</title>
+  <meta name="description" content="Simulador orientativo del canon de arriendo en Popayán, el Cauca y Colombia. Datos simulados de demostración. Estimación comercial, no avalúo.">
+  <meta name="theme-color" content="#35528c">
+  <link rel="icon" href="img/favicon-roca.png" type="image/png" sizes="64x64">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="img/icono-192.png">
+  <link rel="stylesheet" href="simulador.css">
+</head>
+<body>
+  <header class="cabecera">
+    <a class="volver" href="./" aria-label="Volver al portal ROCA">← Portal</a>
+    <img src="img/logo-roca.png" alt="Logo ROCA Inmobiliaria &amp; Constructora" class="logo">
+    <div>
+      <h1>Simulador de arriendo</h1>
+      <p>ROCA Inmobiliaria &amp; Constructora · Popayán, Cauca, Colombia</p>
+    </div>
+  </header>
+
+  <main>
+    <p class="aviso aviso-demo">Datos simulados de demostración</p>
+    <p class="aviso">Estimación comercial, no avalúo</p>
+
+    <form id="formulario" novalidate>
+      <label>Ciudad o municipio
+        <select id="ciudad" required></select>
+      </label>
+      <label>Zona o barrio (opcional)
+        <input id="zona" type="text" placeholder="Ej.: María Occidente, Centro, Norte" autocomplete="off">
+      </label>
+      <label>Tipo de inmueble
+        <select id="tipo" required>
+          <option value="casa">Casa</option>
+          <option value="apartamento" selected>Apartamento</option>
+          <option value="apartaestudio">Apartaestudio</option>
+          <option value="local">Local</option>
+          <option value="habitacion">Habitación</option>
+        </select>
+      </label>
+      <label>Área (m²)
+        <input id="area" type="number" min="1" max="5000" step="1" value="60" required>
+      </label>
+      <label>Habitaciones
+        <input id="habitaciones" type="number" min="0" max="20" step="1" value="3">
+      </label>
+      <label>Baños
+        <input id="banos" type="number" min="0" max="20" step="1" value="2">
+      </label>
+      <label>Estrato (opcional)
+        <select id="estrato">
+          <option value="">No sé / no aplica</option>
+          <option>1</option><option>2</option><option>3</option>
+          <option>4</option><option>5</option><option>6</option>
+        </select>
+      </label>
+      <label class="check"><input id="parqueadero" type="checkbox"> Parqueadero</label>
+      <label class="check"><input id="amoblado" type="checkbox"> Amoblado</label>
+      <label class="check"><input id="administracion" type="checkbox"> Administración incluida</label>
+      <button type="submit">Estimar canon mensual</button>
+      <p id="errores" class="errores" role="alert"></p>
+    </form>
+
+    <section id="resultado" hidden>
+      <h2>Canon mensual estimado</h2>
+      <p class="rango"><span id="bajo"></span> – <strong id="estimado"></strong> – <span id="alto"></span></p>
+      <p id="confianza"></p>
+      <h3>Factores del cálculo</h3>
+      <ul id="factores"></ul>
+      <p class="aviso">Estimación comercial, no avalúo. Datos simulados de demostración: el canon real depende del inmueble y del mercado al momento de arrendar.</p>
+      <a class="whatsapp" href="https://wa.me/573118314902?text=Hola%20ROCA%2C%20quiero%20un%20aval%C3%BAo%20o%20administraci%C3%B3n%20de%20mi%20inmueble" target="_blank" rel="noopener">Pedir avalúo o administración real por WhatsApp +57 3118314902</a>
+      <p class="llamadas">Llamadas: <a href="tel:+573246326167">+57 3246326167</a> · <a href="https://roca-popayan.netlify.app">roca-popayan.netlify.app</a></p>
+    </section>
+  </main>
+
+  <footer>
+    <p>ROCA Inmobiliaria &amp; Constructora · Edificando tu sueño! · Popayán, Cauca, Colombia</p>
+    <p><a href="./">Volver al portal</a></p>
+  </footer>
+
+  <script src="datos-simulados.js"></script>
+  <script src="simulador.js"></script>
+  <script>
+  (function () {
+    var datos = window.ROCA_DATOS_SIMULADOS;
+    var select = document.getElementById("ciudad");
+    Object.keys(datos.ciudades).forEach(function (nombre) {
+      var op = document.createElement("option");
+      op.value = nombre; op.textContent = nombre;
+      if (nombre === "Popayán") op.selected = true;
+      select.appendChild(op);
+    });
+
+    function pesos(v) { return "$" + v.toLocaleString("es-CO"); }
+
+    document.getElementById("formulario").addEventListener("submit", function (ev) {
+      ev.preventDefault();
+      var entrada = {
+        ciudad: select.value,
+        zona: document.getElementById("zona").value.trim(),
+        tipo: document.getElementById("tipo").value,
+        area: Number(document.getElementById("area").value),
+        habitaciones: Number(document.getElementById("habitaciones").value),
+        banos: Number(document.getElementById("banos").value),
+        estrato: document.getElementById("estrato").value,
+        parqueadero: document.getElementById("parqueadero").checked,
+        amoblado: document.getElementById("amoblado").checked,
+        administracionIncluida: document.getElementById("administracion").checked
+      };
+      var r = window.ROCA_SIMULADOR.estimar(entrada, datos);
+      var errores = document.getElementById("errores");
+      var seccion = document.getElementById("resultado");
+      if (!r.ok) {
+        errores.textContent = r.errores.join(" ");
+        seccion.hidden = true;
+        return;
+      }
+      errores.textContent = "";
+      document.getElementById("bajo").textContent = pesos(r.bajo);
+      document.getElementById("estimado").textContent = pesos(r.estimado);
+      document.getElementById("alto").textContent = pesos(r.alto);
+      document.getElementById("confianza").textContent =
+        r.ciudad + (r.zona ? " · " + r.zona : "") + " · Confianza " + r.confianza +
+        (r.usoFallback ? " (promedio regional de demostración)" : "");
+      var ul = document.getElementById("factores");
+      ul.innerHTML = "";
+      r.factores.forEach(function (f) {
+        var li = document.createElement("li");
+        li.textContent = f.nombre + ": " + f.detalle;
+        ul.appendChild(li);
+      });
+      seccion.hidden = false;
+      seccion.scrollIntoView({ behavior: "smooth" });
+    });
+
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("service-worker.js").catch(function () {});
+    }
+  })();
+  </script>
+</body>
+</html>
