@@ -22,7 +22,7 @@
   </header>
 
   <main>
-    <p class="aviso aviso-demo">Datos simulados de demostración</p>
+    <p class="aviso aviso-demo">Popayán: datos propios históricos ROCA (fichas 2024) cuando hay coincidencia · Otras ciudades: datos simulados de demostración</p>
     <p class="aviso">Estimación comercial, no avalúo</p>
 
     <form id="formulario" novalidate>
@@ -70,7 +70,7 @@
       <p id="confianza"></p>
       <h3>Factores del cálculo</h3>
       <ul id="factores"></ul>
-      <p class="aviso">Estimación comercial, no avalúo. Datos simulados de demostración: el canon real depende del inmueble y del mercado al momento de arrendar.</p>
+      <p class="aviso" id="aviso-fuente">Estimación comercial, no avalúo. El canon real depende del inmueble y del mercado al momento de arrendar.</p>
       <a class="whatsapp" href="https://wa.me/573118314902?text=Hola%20ROCA%2C%20quiero%20un%20aval%C3%BAo%20o%20administraci%C3%B3n%20de%20mi%20inmueble" target="_blank" rel="noopener">Pedir avalúo o administración real por WhatsApp +57 3118314902</a>
       <p class="llamadas">Llamadas: <a href="tel:+573246326167">+57 3246326167</a> · <a href="https://roca-popayan.netlify.app">roca-popayan.netlify.app</a></p>
     </section>
@@ -82,6 +82,7 @@
   </footer>
 
   <script src="datos-simulados.js"></script>
+  <script src="datos-propios-roca.js"></script>
   <script src="simulador.js"></script>
   <script>
   (function () {
@@ -110,7 +111,7 @@
         amoblado: document.getElementById("amoblado").checked,
         administracionIncluida: document.getElementById("administracion").checked
       };
-      var r = window.ROCA_SIMULADOR.estimar(entrada, datos);
+      var r = window.ROCA_SIMULADOR.estimar(entrada, datos, window.ROCA_DATOS_PROPIOS);
       var errores = document.getElementById("errores");
       var seccion = document.getElementById("resultado");
       if (!r.ok) {
@@ -124,7 +125,11 @@
       document.getElementById("alto").textContent = pesos(r.alto);
       document.getElementById("confianza").textContent =
         r.ciudad + (r.zona ? " · " + r.zona : "") + " · Confianza " + r.confianza +
-        (r.usoFallback ? " (promedio regional de demostración)" : "");
+        (r.usoFallback ? " (promedio regional de demostración)" : "") +
+        " · Fuente: " + r.indicadores.fuente;
+      document.getElementById("aviso-fuente").textContent =
+        "Estimación comercial, no avalúo. Fuente: " + r.indicadores.fuente +
+        ". El canon real depende del inmueble y del mercado al momento de arrendar.";
       var ul = document.getElementById("factores");
       ul.innerHTML = "";
       r.factores.forEach(function (f) {
