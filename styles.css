@@ -925,3 +925,31 @@ img { display: block; max-width: 100%; }
 }
 .install-app:hover { background: var(--blue-dark); }
 .install-help { color: var(--muted); font-size: 0.9rem; }
+
+/* ===== Mejora portal (referencia estructural, diseño propio ROCA) ===== */
+.quick-searches{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin-top:1rem;color:var(--on-dark);font-weight:650}
+.quick-searches button{border:1px solid rgba(255,255,255,.55);background:rgba(20,37,66,.55);color:#fff;border-radius:999px;padding:.45rem .85rem;font:inherit;font-weight:650;cursor:pointer}
+.quick-searches button:hover{background:var(--blue)}
+.results-toolbar{display:flex;flex-wrap:wrap;gap:.75rem;align-items:center;justify-content:space-between;margin-bottom:1rem}
+.results-toolbar .results-count{margin:0}
+.results-tools{display:flex;gap:.5rem;flex-wrap:wrap}
+.tool-button{border:1px solid var(--line);background:var(--white);color:var(--text);border-radius:999px;padding:.5rem .9rem;font:inherit;font-weight:700;cursor:pointer}
+.tool-button.is-active{background:var(--blue);border-color:var(--blue);color:#fff}
+.example-badge,.state-badge,.photo-count{position:absolute;z-index:2;border-radius:999px;padding:.25rem .6rem;font-size:.78rem;font-weight:800}
+.example-badge{left:.75rem;bottom:.75rem;background:#f5c542;color:#3a2b00}
+.state-badge{right:.75rem;bottom:.75rem;background:var(--navy);color:#fff;text-transform:capitalize}
+.photo-count{right:.75rem;top:3.4rem;background:rgba(20,37,66,.8);color:#fff}
+.property-media{position:relative}
+.property-grid.is-list{grid-template-columns:1fr}
+@media(min-width:700px){
+  .property-grid.is-list .property-card{display:grid;grid-template-columns:minmax(240px,38%) 1fr}
+  .property-grid.is-list .property-media img{height:100%;object-fit:cover}
+}
+.mobile-bar{display:none}
+@media(max-width:779px){
+  body{padding-bottom:4.2rem}
+  .mobile-bar{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;left:0;right:0;bottom:0;z-index:60;background:var(--navy);padding:.35rem .25rem calc(.35rem + env(safe-area-inset-bottom))}
+  .mobile-bar a{color:#fff;text-align:center;font-weight:750;font-size:.86rem;padding:.55rem .15rem;border-radius:.6rem}
+  .mobile-bar a:active{background:var(--blue)}
+  .floating-whatsapp{bottom:5rem}
+}

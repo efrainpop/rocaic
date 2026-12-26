@@ -50,7 +50,7 @@
     "areaServed": "Popayán, Cauca, Colombia",
     "sameAs": [
       "https://www.facebook.com/inmobiliariaRocaeyr",
-      "https://www.instagram.com/larocaic/"
+      "https://www.instagram.com/larocaeyr/"
     ],
     "openingHoursSpecification": [
       {
@@ -153,6 +153,13 @@
             <button class="button button-primary search-submit" type="submit">Buscar</button>
           </div>
         </form>
+        <div class="quick-searches" aria-label="Búsquedas rápidas">
+          <span>Búsquedas rápidas:</span>
+          <button type="button" data-busqueda-rapida data-operacion="arriendo" data-tipo="casa">Casas en arriendo</button>
+          <button type="button" data-busqueda-rapida data-operacion="venta" data-tipo="apartamento">Apartamentos en venta</button>
+          <button type="button" data-busqueda-rapida data-operacion="arriendo" data-tipo="local">Locales en arriendo</button>
+          <button type="button" data-busqueda-rapida data-operacion="venta" data-tipo="lote">Lotes en venta</button>
+        </div>
         <div class="hero-actions">
           <a class="button button-primary" href="https://wa.me/573118314902?text=Hola,%20quiero%20información%20sobre%20un%20inmueble.">
             <svg class="icon" aria-hidden="true"><use href="icons.svg#whatsapp"/></svg> Escríbenos por WhatsApp
@@ -163,6 +170,98 @@
         </div>
       </div>
       <p class="hero-credit">Imagen ilustrativa</p>
+    </section>
+
+    <section class="section properties" id="inmuebles" aria-labelledby="properties-title">
+      <div class="shell">
+        <div class="section-heading">
+          <span class="heading-rule" aria-hidden="true"></span>
+          <h2 id="properties-title">Inmuebles en Popayán</h2>
+          <p>Busca casas, apartamentos, locales y lotes en venta y arriendo. Toca una tarjeta para ver la ficha completa.</p>
+        </div>
+
+        <form class="filters" id="filtros-form" aria-label="Filtrar inmuebles" onsubmit="return false">
+          <div class="field">
+            <label for="filtro-operacion">Operación</label>
+            <select id="filtro-operacion">
+              <option value="todos">Venta y arriendo</option>
+              <option value="venta">Venta</option>
+              <option value="arriendo">Arriendo</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="filtro-tipo">Tipo</label>
+            <select id="filtro-tipo">
+              <option value="todos">Todos</option>
+              <option value="casa">Casa</option>
+              <option value="apartamento">Apartamento</option>
+              <option value="local">Local</option>
+              <option value="lote">Lote</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="filtro-zona">Zona</label>
+            <select id="filtro-zona">
+              <option value="todas">Todas las zonas</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="filtro-precio-min">Precio mínimo (COP)</label>
+            <input id="filtro-precio-min" type="number" min="0" inputmode="numeric" placeholder="Sin mínimo">
+          </div>
+          <div class="field">
+            <label for="filtro-precio-max">Precio máximo (COP)</label>
+            <input id="filtro-precio-max" type="number" min="0" inputmode="numeric" placeholder="Sin máximo">
+          </div>
+          <div class="field">
+            <label for="filtro-habitaciones">Habitaciones</label>
+            <select id="filtro-habitaciones">
+              <option value="0">Cualquiera</option>
+              <option value="1">1+</option>
+              <option value="2">2+</option>
+              <option value="3">3+</option>
+              <option value="4">4+</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="filtro-banos">Baños</label>
+            <select id="filtro-banos">
+              <option value="0">Cualquiera</option>
+              <option value="1">1+</option>
+              <option value="2">2+</option>
+              <option value="3">3+</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="filtro-area-min">Área mínima (m²)</label>
+            <input id="filtro-area-min" type="number" min="0" inputmode="numeric" placeholder="Sin mínimo">
+          </div>
+          <div class="field">
+            <label for="filtro-orden">Ordenar por</label>
+            <select id="filtro-orden">
+              <option value="destacados">Destacados</option>
+              <option value="precio-menor">Precio: menor a mayor</option>
+              <option value="precio-mayor">Precio: mayor a menor</option>
+            </select>
+          </div>
+          <button class="button button-outline filters-clear" type="button" id="filtro-limpiar">Limpiar filtros</button>
+        </form>
+
+        <div class="results-toolbar">
+          <p class="results-count" id="resultados-conteo" role="status"></p>
+          <div class="results-tools">
+            <button type="button" class="tool-button" id="filtro-favoritos" aria-pressed="false">♡ Favoritos <span id="favoritos-conteo">(0)</span></button>
+            <button type="button" class="tool-button" id="vista-toggle" aria-pressed="false">Vista lista</button>
+          </div>
+        </div>
+        <div class="property-grid" id="resultados-grid"></div>
+        <div class="results-empty" id="resultados-vacio" hidden>
+          <h3>No encontramos inmuebles con esos filtros</h3>
+          <p>Cuéntanos qué buscas y te avisamos cuando tengamos una opción para ti en Popayán.</p>
+          <a class="button button-primary" href="https://wa.me/573118314902?text=Hola%20ROCA%2C%20estoy%20buscando%20un%20inmueble%20en%20Popay%C3%A1n%20y%20quiero%20contarles%20qu%C3%A9%20necesito." target="_blank" rel="noopener">Cuéntanos qué buscas</a>
+        </div>
+        <noscript><p class="results-count">Activa JavaScript para ver los inmuebles, o escríbenos por WhatsApp al +57 311 831 4902.</p></noscript>
+      </div>
     </section>
 
     <section class="section services" id="servicios" aria-labelledby="services-title">
@@ -298,79 +397,6 @@
       </div>
     </section>
 
-    <section class="section properties" id="inmuebles" aria-labelledby="properties-title">
-      <div class="shell">
-        <div class="section-heading">
-          <span class="heading-rule" aria-hidden="true"></span>
-          <h2 id="properties-title">Inmuebles en Popayán</h2>
-          <p>Busca casas, apartamentos, locales y lotes en venta y arriendo. Toca una tarjeta para ver la ficha completa.</p>
-        </div>
-
-        <form class="filters" id="filtros-form" aria-label="Filtrar inmuebles" onsubmit="return false">
-          <div class="field">
-            <label for="filtro-operacion">Operación</label>
-            <select id="filtro-operacion">
-              <option value="todos">Venta y arriendo</option>
-              <option value="venta">Venta</option>
-              <option value="arriendo">Arriendo</option>
-            </select>
-          </div>
-          <div class="field">
-            <label for="filtro-tipo">Tipo</label>
-            <select id="filtro-tipo">
-              <option value="todos">Todos</option>
-              <option value="casa">Casa</option>
-              <option value="apartamento">Apartamento</option>
-              <option value="local">Local</option>
-              <option value="lote">Lote</option>
-            </select>
-          </div>
-          <div class="field">
-            <label for="filtro-zona">Zona</label>
-            <select id="filtro-zona">
-              <option value="todas">Todas las zonas</option>
-            </select>
-          </div>
-          <div class="field">
-            <label for="filtro-precio-min">Precio mínimo (COP)</label>
-            <input id="filtro-precio-min" type="number" min="0" inputmode="numeric" placeholder="Sin mínimo">
-          </div>
-          <div class="field">
-            <label for="filtro-precio-max">Precio máximo (COP)</label>
-            <input id="filtro-precio-max" type="number" min="0" inputmode="numeric" placeholder="Sin máximo">
-          </div>
-          <div class="field">
-            <label for="filtro-habitaciones">Habitaciones</label>
-            <select id="filtro-habitaciones">
-              <option value="0">Cualquiera</option>
-              <option value="1">1+</option>
-              <option value="2">2+</option>
-              <option value="3">3+</option>
-              <option value="4">4+</option>
-            </select>
-          </div>
-          <div class="field">
-            <label for="filtro-orden">Ordenar por</label>
-            <select id="filtro-orden">
-              <option value="destacados">Destacados</option>
-              <option value="precio-menor">Precio: menor a mayor</option>
-              <option value="precio-mayor">Precio: mayor a menor</option>
-            </select>
-          </div>
-          <button class="button button-outline filters-clear" type="button" id="filtro-limpiar">Limpiar filtros</button>
-        </form>
-
-        <p class="results-count" id="resultados-conteo" role="status"></p>
-        <div class="property-grid" id="resultados-grid"></div>
-        <div class="results-empty" id="resultados-vacio" hidden>
-          <h3>No encontramos inmuebles con esos filtros</h3>
-          <p>Cuéntanos qué buscas y te avisamos cuando tengamos una opción para ti en Popayán.</p>
-          <a class="button button-primary" href="https://wa.me/573118314902?text=Hola%20ROCA%2C%20estoy%20buscando%20un%20inmueble%20en%20Popay%C3%A1n%20y%20quiero%20contarles%20qu%C3%A9%20necesito." target="_blank" rel="noopener">Cuéntanos qué buscas</a>
-        </div>
-        <noscript><p class="results-count">Activa JavaScript para ver los inmuebles, o escríbenos por WhatsApp al +57 311 831 4902.</p></noscript>
-      </div>
-    </section>
-
     <section class="section about" id="nosotros" aria-labelledby="about-title">
       <div class="shell about-layout">
         <div class="section-heading">
@@ -448,7 +474,7 @@
           </address>
 
           <div class="social-links">
-            <a href="https://www.instagram.com/larocaic/"><svg class="icon" aria-hidden="true"><use href="icons.svg#instagram"/></svg> @larocaic</a>
+            <a href="https://www.instagram.com/larocaeyr/"><svg class="icon" aria-hidden="true"><use href="icons.svg#instagram"/></svg> @larocaeyr</a>
             <a href="https://www.facebook.com/inmobiliariaRocaeyr"><svg class="icon" aria-hidden="true"><use href="icons.svg#facebook"/></svg> Facebook</a>
           </div>
         </div>
@@ -484,5 +510,11 @@
   <a class="floating-whatsapp" href="https://wa.me/573118314902?text=Hola,%20quiero%20información%20sobre%20un%20inmueble." aria-label="Escríbenos por WhatsApp">
     <svg class="icon" aria-hidden="true"><use href="icons.svg#whatsapp"/></svg>
   </a>
+  <nav class="mobile-bar" aria-label="Accesos rápidos">
+    <a href="#inicio">Buscar</a>
+    <a href="#inmuebles">Inmuebles</a>
+    <a href="https://wa.me/573118314902?text=Hola%20ROCA%2C%20quiero%20informaci%C3%B3n.">WhatsApp</a>
+    <a href="tel:+573246326167">Llamar</a>
+  </nav>
 </body>
 </html>

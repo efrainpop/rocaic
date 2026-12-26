@@ -19,6 +19,9 @@
     precioMin: null,
     precioMax: null,
     habitaciones: 0,
+    banos: 0,
+    areaMin: null,
+    soloFavoritos: false,
     orden: "destacados"
   };
 
@@ -67,6 +70,9 @@
     if (filters.tipo !== "todos" && inmueble.tipo !== filters.tipo) return false;
     if (filters.zona !== "todas" && inmueble.zona !== filters.zona) return false;
     if (filters.habitaciones > 0 && (inmueble.habitaciones == null || inmueble.habitaciones < filters.habitaciones)) return false;
+    if (filters.banos > 0 && (inmueble.banos == null || inmueble.banos < filters.banos)) return false;
+    if (filters.areaMin != null && (inmueble.area == null || inmueble.area < filters.areaMin)) return false;
+    if (filters.soloFavoritos && favoritos().indexOf(inmueble.id) === -1) return false;
     if (filters.precioMin != null && (inmueble.precio == null || inmueble.precio < filters.precioMin)) return false;
     if (filters.precioMax != null && (inmueble.precio == null || inmueble.precio > filters.precioMax)) return false;
     if (filters.texto) {
@@ -101,6 +107,9 @@
             '<img src="' + escapar(foto) + '" loading="lazy" decoding="async" width="720" height="420" alt="Foto de ' + escapar(inmueble.titulo) + '">' +
           '</button>' +
           '<span class="op-tag">' + etiqueta + '</span>' +
+          (inmueble.id.indexOf("ejemplo-") === 0 ? '<span class="example-badge">Ejemplo</span>' : '') +
+          (inmueble.estado && inmueble.estado !== "disponible" ? '<span class="state-badge">' + escapar(inmueble.estado) + '</span>' : '') +
+          (inmueble.fotos && inmueble.fotos.length > 1 ? '<span class="photo-count">' + inmueble.fotos.length + ' fotos</span>' : '') +
           '<button type="button" class="fav-button' + (esFav ? " is-fav" : "") + '" data-fav="' + escapar(inmueble.id) + '" aria-pressed="' + esFav + '" aria-label="' + (esFav ? "Quitar de favoritos: " : "Guardar en favoritos: ") + escapar(inmueble.titulo) + '">' +
             '<span aria-hidden="true">' + (esFav ? "♥" : "♡") + '</span>' +
           '</button>' +
@@ -122,6 +131,13 @@
     count.textContent = lista.length === 1
       ? "1 inmueble encontrado"
       : lista.length + " inmuebles encontrados";
+    var favBtn = document.getElementById("filtro-favoritos");
+    var favCount = document.getElementById("favoritos-conteo");
+    if (favCount) favCount.textContent = "(" + favs.length + ")";
+    if (favBtn) {
+      favBtn.setAttribute("aria-pressed", filters.soloFavoritos ? "true" : "false");
+      favBtn.classList.toggle("is-active", filters.soloFavoritos);
+    }
     empty.hidden = lista.length > 0;
     grid.hidden = lista.length === 0;
   }
@@ -150,6 +166,7 @@
         '<p class="ficha-descripcion">' + escapar(inmueble.descripcion) + '</p>' +
         '<div class="ficha-acciones">' +
           '<a class="button button-primary" href="' + whatsappLink(inmueble) + '" target="_blank" rel="noopener">Consultar por WhatsApp</a>' +
+          '<button type="button" class="button button-outline" data-fav="' + escapar(inmueble.id) + '">' + (favoritos().indexOf(inmueble.id) !== -1 ? "♥ En favoritos" : "♡ Guardar favorito") + '</button>' +
           '<button type="button" class="button button-outline" data-compartir="' + escapar(inmueble.id) + '">Compartir</button>' +
         '</div>' +
         '<p class="ficha-aviso" id="ficha-aviso" role="status"></p>' +
@@ -260,6 +277,8 @@
   var elMax = document.getElementById("filtro-precio-max");
   var elHab = document.getElementById("filtro-habitaciones");
   var elOrden = document.getElementById("filtro-orden");
+  var elBanos = document.getElementById("filtro-banos");
+  var elAreaMin = document.getElementById("filtro-area-min");
 
   var zonas = [];
   INMUEBLES.forEach(function (i) {
@@ -280,23 +299,29 @@
     elMin.value = filters.precioMin == null ? "" : filters.precioMin;
     elMax.value = filters.precioMax == null ? "" : filters.precioMax;
     elHab.value = String(filters.habitaciones);
+    if (elBanos) elBanos.value = String(filters.banos);
+    if (elAreaMin) elAreaMin.value = filters.areaMin == null ? "" : filters.areaMin;
     elOrden.value = filters.orden;
   }
 
-  [elOperacion, elTipo, elZona, elHab, elOrden].forEach(function (el) {
+  [elOperacion, elTipo, elZona, elHab, elOrden, elBanos].forEach(function (el) {
+    if (!el) return;
     el.addEventListener("change", function () {
       filters.operacion = elOperacion.value;
       filters.tipo = elTipo.value;
       filters.zona = elZona.value;
       filters.habitaciones = parseInt(elHab.value, 10) || 0;
+      filters.banos = elBanos ? (parseInt(elBanos.value, 10) || 0) : 0;
       filters.orden = elOrden.value;
       render();
     });
   });
-  [elMin, elMax].forEach(function (el) {
+  [elMin, elMax, elAreaMin].forEach(function (el) {
+    if (!el) return;
     el.addEventListener("input", function () {
       filters.precioMin = numeroONull(elMin.value);
       filters.precioMax = numeroONull(elMax.value);
+      filters.areaMin = elAreaMin ? numeroONull(elAreaMin.value) : null;
       render();
     });
   });
@@ -304,7 +329,8 @@
   document.getElementById("filtro-limpiar").addEventListener("click", function () {
     filters = {
       operacion: "todos", texto: "", tipo: "todos", zona: "todas",
-      precioMin: null, precioMax: null, habitaciones: 0, orden: "destacados"
+      precioMin: null, precioMax: null, habitaciones: 0, banos: 0,
+      areaMin: null, soloFavoritos: false, orden: "destacados"
     };
     document.getElementById("buscar-texto").value = "";
     sincronizarFiltros();
@@ -317,6 +343,45 @@
       filters.operacion = enlace.getAttribute("data-nav-operacion");
       sincronizarFiltros();
       render();
+    });
+  });
+
+  var favToggle = document.getElementById("filtro-favoritos");
+  if (favToggle) {
+    favToggle.addEventListener("click", function () {
+      filters.soloFavoritos = !filters.soloFavoritos;
+      render();
+    });
+  }
+
+  var vistaToggle = document.getElementById("vista-toggle");
+  function aplicarVista(lista) {
+    grid.classList.toggle("is-list", lista);
+    if (vistaToggle) {
+      vistaToggle.textContent = lista ? "Vista cuadrícula" : "Vista lista";
+      vistaToggle.setAttribute("aria-pressed", lista ? "true" : "false");
+    }
+    try { localStorage.setItem("roca-vista", lista ? "lista" : "cuadricula"); } catch (e) {}
+  }
+  var vistaGuardada = null;
+  try { vistaGuardada = localStorage.getItem("roca-vista"); } catch (e) {}
+  aplicarVista(vistaGuardada === "lista");
+  if (vistaToggle) {
+    vistaToggle.addEventListener("click", function () {
+      aplicarVista(!grid.classList.contains("is-list"));
+    });
+  }
+
+  document.querySelectorAll("[data-busqueda-rapida]").forEach(function (chip) {
+    chip.addEventListener("click", function () {
+      filters.operacion = chip.getAttribute("data-operacion") || "todos";
+      filters.tipo = chip.getAttribute("data-tipo") || "todos";
+      filters.texto = "";
+      filters.soloFavoritos = false;
+      document.getElementById("buscar-texto").value = "";
+      sincronizarFiltros();
+      render();
+      document.getElementById("inmuebles").scrollIntoView({ behavior: "smooth" });
     });
   });
 
