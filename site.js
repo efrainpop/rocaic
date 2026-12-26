@@ -30,9 +30,9 @@ if (installButton && !isStandalone) {
     installButton.hidden = false;
   });
 
-  if (isIOS) {
-    installButton.hidden = false;
-  }
+  // Siempre visible: si el navegador no ofrece instalación automática
+  // (p. ej. Brave), el botón muestra cómo instalar desde el menú.
+  installButton.hidden = false;
 
   installButton.addEventListener('click', async () => {
     if (deferredInstallPrompt) {
@@ -40,7 +40,7 @@ if (installButton && !isStandalone) {
       const choice = await deferredInstallPrompt.userChoice;
       deferredInstallPrompt = null;
       if (choice.outcome === 'accepted') installButton.hidden = true;
-    } else if (isIOS && installHelp) {
+    } else if (installHelp) {
       installHelp.hidden = !installHelp.hidden;
     }
   });
