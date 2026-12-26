@@ -27,6 +27,68 @@
 // ============================================================
 
 const INMUEBLES = [
+  // REALES casa María Occidente — canon confirmado por Efrain el
+  // 2026-12-26. Disponibilidad POR CONFIRMAR: no afirmar que estén libres.
+  {
+    id: "local-tienda-maria-occidente",
+    titulo: "Local tienda en arriendo, 20 m² · María Occidente",
+    operacion: "arriendo",
+    tipo: "local",
+    zona: "María Occidente",
+    precio: 700000,
+    habitaciones: null,
+    banos: 1,
+    area: 20,
+    descripcion: "Local comercial de 20 m² con persiana, ventanales y baño, ideal para tienda o negocio de barrio. Calle 5 con carrera 38, vía principal y vehicular, cerca de colegios, galería, Dollar City y comercio, con transporte público. Canon $700.000 confirmado el 26 de diciembre de 2026. Disponibilidad por confirmar: pregúntanos si sigue libre. Foto pendiente en el portal; pide las fotos reales por WhatsApp +57 3118314902 o llamadas +57 3246326167. ROCA Inmobiliaria & Constructora, Popayán, Cauca, Colombia.",
+    fotos: ["img/foto-pendiente-apartamento.webp"],
+    destacado: true,
+    estado: "Disponibilidad por confirmar"
+  },
+  {
+    id: "local-peluqueria-maria-occidente",
+    titulo: "Local en arriendo, 20 m² · María Occidente (peluquería o barbería)",
+    operacion: "arriendo",
+    tipo: "local",
+    zona: "María Occidente",
+    precio: 700000,
+    habitaciones: null,
+    banos: 1,
+    area: 20,
+    descripcion: "Local comercial de 20 m² con persiana, ventanal y baño, ideal para peluquería, barbería o negocio de barrio. Calle 5 con carrera 38, vía principal y vehicular, cerca de colegios, galería, Dollar City y comercio, con transporte público. Canon $700.000 confirmado el 26 de diciembre de 2026. Disponibilidad por confirmar: pregúntanos si sigue libre. Foto pendiente en el portal; pide las fotos reales por WhatsApp +57 3118314902 o llamadas +57 3246326167. ROCA Inmobiliaria & Constructora, Popayán, Cauca, Colombia.",
+    fotos: ["img/foto-pendiente-apartamento.webp"],
+    destacado: true,
+    estado: "Disponibilidad por confirmar"
+  },
+  {
+    id: "apartamento-1-piso-maria-occidente",
+    titulo: "Apartamento en arriendo, 1.er piso, 3 habitaciones · María Occidente",
+    operacion: "arriendo",
+    tipo: "apartamento",
+    zona: "María Occidente",
+    precio: 730000,
+    habitaciones: 3,
+    banos: 1,
+    area: null,
+    descripcion: "Primer piso: 3 habitaciones, sala-comedor, cocina con gas natural, patio de ropas y baño. Con reja y espacio para guardar motos. Calle 5 con carrera 38, vía principal y vehicular, cerca de colegios, galería, Dollar City y comercio, con transporte público. Canon $730.000 confirmado el 26 de diciembre de 2026. Disponibilidad por confirmar y foto pendiente: pregúntanos si sigue libre por WhatsApp +57 3118314902 o llamadas +57 3246326167. ROCA Inmobiliaria & Constructora, Popayán, Cauca, Colombia.",
+    fotos: ["img/foto-pendiente-apartamento.webp"],
+    destacado: false,
+    estado: "Disponibilidad por confirmar"
+  },
+  {
+    id: "apartamento-2-piso-maria-occidente",
+    titulo: "Apartamento en arriendo, 2.º piso, 4 habitaciones · María Occidente",
+    operacion: "arriendo",
+    tipo: "apartamento",
+    zona: "María Occidente",
+    precio: 780000,
+    habitaciones: 4,
+    banos: null,
+    area: null,
+    descripcion: "Segundo piso: 4 habitaciones, sala, comedor, cocina con gas natural y patio de ropas en el tercer piso. Con reja y espacio para guardar motos. Calle 5 con carrera 38, vía principal y vehicular, cerca de colegios, galería, Dollar City y comercio, con transporte público. Canon $780.000 confirmado el 26 de diciembre de 2026. Disponibilidad por confirmar y foto pendiente: pregúntanos si sigue libre por WhatsApp +57 3118314902 o llamadas +57 3246326167. ROCA Inmobiliaria & Constructora, Popayán, Cauca, Colombia.",
+    fotos: ["img/foto-pendiente-apartamento.webp"],
+    destacado: false,
+    estado: "Disponibilidad por confirmar"
+  },
   // EJEMPLO 1 — reemplazar por un inmueble real
   {
     id: "ejemplo-casa-arriendo",

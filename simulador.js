@@ -1,6 +1,7 @@
 // Lógica de cálculo del simulador orientativo de arriendos ROCA.
 // Separada de la interfaz para reutilizarla en la web (rocaic) y en la app.
-// Popayán se calibra primero con datos propios históricos de ROCA cuando
+// Popayán se calibra primero con datos propios de ROCA (canon actual
+// confirmado 2026-12-26 manda sobre fichas históricas 2024) cuando
 // hay coincidencia suficiente; el resto sigue con datos SIMULADOS de
 // demostración. Estimación comercial, no avalúo.
 (function (global) {
@@ -26,27 +27,42 @@
     return errores;
   }
 
+  function precioPropio(r) {
+    return (typeof r.precioActual === "number" && r.precioActual > 0)
+      ? r.precioActual : r.precioHistorico;
+  }
+  function mediana(valores) {
+    var v = valores.slice().sort(function (a, b) { return a - b; });
+    var m = Math.floor(v.length / 2);
+    return v.length % 2 ? v[m] : (v[m - 1] + v[m]) / 2;
+  }
+
   // Busca registros propios ROCA comparables: misma ciudad y tipo, con
-  // precio histórico. Devuelve null si no hay coincidencia suficiente.
+  // canon actual o precio histórico. Si hay canon actual del tipo, se
+  // usan solo esos. Devuelve null si no hay coincidencia suficiente.
   // Con área conocida en ambos lados se compara por m²; sin área se usa
-  // el canon histórico como ancla solo si habitaciones coinciden (±1).
+  // el canon como ancla si habitaciones coinciden (exacto primero, ±1).
   function comparablesPropios(entrada, datosPropios) {
     if (!datosPropios || !Array.isArray(datosPropios.registros)) return null;
     var area = Number(entrada.area);
     var hab = Math.max(0, Number(entrada.habitaciones || 0));
     var candidatos = datosPropios.registros.filter(function (r) {
       return r.ciudad === entrada.ciudad && r.tipo === entrada.tipo &&
-        typeof r.precioHistorico === "number" && r.precioHistorico > 0;
+        typeof precioPropio(r) === "number" && precioPropio(r) > 0;
     });
     if (!candidatos.length) return null;
+    var actuales = candidatos.filter(function (r) {
+      return typeof r.precioActual === "number" && r.precioActual > 0;
+    });
+    var vigencia = actuales.length ? "actual" : "historico";
+    if (actuales.length) candidatos = actuales;
 
     var conArea = candidatos.filter(function (r) { return r.area > 0; });
     if (conArea.length && area > 0) {
-      var m2 = conArea.map(function (r) { return r.precioHistorico / r.area; })
-        .sort(function (a, b) { return a - b; });
-      var medianaM2 = m2[Math.floor(m2.length / 2)];
+      var medianaM2 = mediana(conArea.map(function (r) { return precioPropio(r) / r.area; }));
       return {
         modo: "m2",
+        vigencia: vigencia,
         baseM2: Math.round(medianaM2),
         registros: conArea.length,
         fechas: conArea.map(function (r) { return r.fecha; }),
@@ -55,14 +71,20 @@
     }
 
     var porHabitaciones = candidatos.filter(function (r) {
-      return Math.abs((r.habitaciones || 0) - hab) <= 1;
+      return (r.habitaciones || 0) === hab;
     });
+    if (!porHabitaciones.length) {
+      porHabitaciones = candidatos.filter(function (r) {
+        return Math.abs((r.habitaciones || 0) - hab) <= 1;
+      });
+    }
     if (!porHabitaciones.length) return null;
-    var precios = porHabitaciones.map(function (r) { return r.precioHistorico; })
-      .sort(function (a, b) { return a - b; });
+    var canon = mediana(porHabitaciones.map(precioPropio));
     return {
       modo: "canon",
-      canonHistorico: precios[Math.floor(precios.length / 2)],
+      vigencia: vigencia,
+      canonReferencia: canon,
+      canonHistorico: canon,
       registros: porHabitaciones.length,
       fechas: porHabitaciones.map(function (r) { return r.fecha; }),
       fuente: datosPropios.fuente
@@ -80,13 +102,14 @@
     var ciudad = datos.ciudades[entrada.ciudad];
     var usoFallback = false;
     var baseM2, confianza;
-    // 1) Datos propios ROCA primero (hoy solo Popayán con fichas 2024).
+    // 1) Datos propios ROCA primero (Popayán: canon actual 2026-12-26
+    // o fichas históricas 2024 según el tipo).
     var propios = comparablesPropios(entrada, datosPropios);
     var fuenteDatos = "simulados";
     if (propios && propios.modo === "m2") {
       baseM2 = propios.baseM2;
-      confianza = "baja"; // pocos registros y precio histórico 2024
-      fuenteDatos = "propios-historicos";
+      confianza = propios.vigencia === "actual" && propios.registros >= 2 ? "media" : "baja";
+      fuenteDatos = propios.vigencia === "actual" ? "propios-actuales" : "propios-historicos";
     } else if (ciudad && ciudad.baseM2[entrada.tipo]) {
       baseM2 = ciudad.baseM2[entrada.tipo];
       confianza = ciudad.confianza || "media";
@@ -103,22 +126,28 @@
     var area = Number(entrada.area);
     var estimado = baseM2 * area;
     var factores = [{
-      nombre: (fuenteDatos === "propios-historicos"
+      nombre: (fuenteDatos.indexOf("propios-") === 0
         ? "Base datos propios ROCA " : "Base simulada ") + entrada.ciudad + " · " + entrada.tipo,
       detalle: "$" + baseM2.toLocaleString("es-CO") + " por m² × " + area + " m²",
       fraccion: 0
     }];
 
-    // Ancla histórica sin área: mezcla 50/50 el canon histórico ROCA
-    // (ficha 2024) con el estimado simulado, marcado como histórico.
+    // Ancla sin área: mezcla 50/50 el canon propio ROCA (actual
+    // 2026-12-26 o histórico 2024) con el estimado simulado.
     if (propios && propios.modo === "canon" && fuenteDatos === "simulados") {
-      estimado = (estimado + propios.canonHistorico) / 2;
+      estimado = (estimado + propios.canonReferencia) / 2;
       confianza = "baja";
-      fuenteDatos = "propios-historicos+simulados";
+      fuenteDatos = (propios.vigencia === "actual"
+        ? "propios-actuales+simulados" : "propios-historicos+simulados");
       factores.push({
-        nombre: "Referencia propia ROCA (ficha 2024)",
-        detalle: "canon histórico $" + propios.canonHistorico.toLocaleString("es-CO") +
-          ", mezclado 50/50 con la base simulada; no es precio vigente",
+        nombre: propios.vigencia === "actual"
+          ? "Referencia propia ROCA (canon confirmado 2026-12-26)"
+          : "Referencia propia ROCA (ficha 2024)",
+        detalle: "canon de referencia $" + propios.canonReferencia.toLocaleString("es-CO") +
+          ", mezclado 50/50 con la base simulada" +
+          (propios.vigencia === "actual"
+            ? "; disponibilidad del inmueble de referencia por confirmar"
+            : "; no es precio vigente"),
         fraccion: 0
       });
     }
@@ -156,7 +185,7 @@
     var amplitud = datos.rango[confianza] || 0.20;
     return {
       ok: true,
-      simulado: fuenteDatos !== "propios-historicos",
+      simulado: fuenteDatos !== "propios-historicos" && fuenteDatos !== "propios-actuales",
       fuenteDatos: fuenteDatos,
       registrosPropios: propios ? propios.registros : 0,
       fechasPropias: propios ? propios.fechas : [],
@@ -177,11 +206,15 @@
         precioM2Estimado: Math.round(estimado / area),
         amplitudRangoPct: Math.round(amplitud * 100),
         ajusteTotalPct: Math.round(ajusteTotal * 100),
-        fuente: fuenteDatos === "propios-historicos"
-          ? "Datos propios ROCA, fichas 2024 (" + propios.registros + " registro(s)); no precio vigente"
-          : fuenteDatos === "propios-historicos+simulados"
-            ? "Datos propios ROCA 2024 (" + propios.registros + " registro(s)) + datos simulados"
-            : "Datos simulados de demostración"
+        fuente: fuenteDatos === "propios-actuales"
+          ? "Datos propios ROCA, canon confirmado 2026-12-26 (" + propios.registros + " registro(s)); disponibilidad por confirmar"
+          : fuenteDatos === "propios-historicos"
+            ? "Datos propios ROCA, fichas 2024 (" + propios.registros + " registro(s)); no precio vigente"
+            : fuenteDatos === "propios-actuales+simulados"
+              ? "Datos propios ROCA, canon confirmado 2026-12-26 (" + propios.registros + " registro(s)) + datos simulados"
+              : fuenteDatos === "propios-historicos+simulados"
+                ? "Datos propios ROCA 2024 (" + propios.registros + " registro(s)) + datos simulados"
+                : "Datos simulados de demostración"
       },
       factores: factores
     };
