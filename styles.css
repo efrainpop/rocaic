@@ -1020,3 +1020,36 @@ img { display: block; max-width: 100%; }
   .hero h1 { font-size: 2rem; }
   .hero .hero-actions { display: none; }
 }
+
+/* Acceso visible al simulador desde la portada */
+.simulator-cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 1.5rem;
+  margin-top: 1.25rem;
+  padding: 1rem 1.1rem;
+  border: 1px solid rgb(203 217 244 / .55);
+  border-radius: 14px;
+  background: rgb(20 37 66 / .72);
+  box-shadow: 0 14px 34px rgb(20 37 66 / .28);
+}
+.simulator-cta p { display: grid; gap: .2rem; max-width: 34rem; }
+.simulator-cta strong { font-family: var(--heading-font); font-size: clamp(1.15rem, 2.4vw, 1.45rem); line-height: 1.15; }
+.simulator-cta span { color: var(--on-dark); line-height: 1.4; }
+.hero .simulator-button {
+  flex: none;
+  min-height: 3.5rem;
+  padding-inline: 1.35rem;
+  border-color: #f5c542;
+  background: #f5c542;
+  color: var(--navy);
+  font-size: 1rem;
+  box-shadow: 0 10px 24px rgb(0 0 0 / .28);
+}
+.hero .simulator-button:hover { background: #ffd45e; }
+@media (max-width: 700px) {
+  .simulator-cta { padding: .95rem; }
+  .hero .simulator-button { width: 100%; }
+}
