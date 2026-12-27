@@ -95,9 +95,44 @@
   //            parqueadero, estrato, amoblado, administracionIncluida }
   // datos: objeto con la forma de datos-simulados.js (o futura API autorizada).
   // datosPropios (opcional): datos-propios-roca.js, solo Popayán por ahora.
+  // Factores de ajuste con topes: máx. 4 habitaciones extra y
+  // 3 baños extra, para que valores extremos no inflen el estimado.
+  function factoresAjuste(entrada, a) {
+    var factores = [];
+    var hab = Math.max(0, Number(entrada.habitaciones || 0));
+    var habExtra = Math.min(Math.max(hab - 1, 0), 4);
+    if (habExtra > 0) factores.push({ nombre: hab + " habitaciones", detalle: "+" + Math.round(a.porHabitacionExtra * 100) + "% por habitación extra", fraccion: a.porHabitacionExtra * habExtra });
+
+    var banos = Math.max(0, Number(entrada.banos || 0));
+    var banoExtra = Math.min(Math.max(banos - 1, 0), 3);
+    if (banoExtra > 0) factores.push({ nombre: banos + " baños", detalle: "+" + Math.round(a.porBanoExtra * 100) + "% por baño extra", fraccion: a.porBanoExtra * banoExtra });
+
+    if (entrada.parqueadero) factores.push({ nombre: "Parqueadero", detalle: "+" + Math.round(a.parqueadero * 100) + "%", fraccion: a.parqueadero });
+    if (entrada.amoblado) factores.push({ nombre: "Amoblado", detalle: "+" + Math.round(a.amoblado * 100) + "%", fraccion: a.amoblado });
+    if (entrada.administracionIncluida) factores.push({ nombre: "Administración incluida", detalle: "+" + Math.round(a.administracionIncluida * 100) + "%", fraccion: a.administracionIncluida });
+
+    var estrato = String(entrada.estrato || "");
+    if (estrato && a.porEstrato[estrato] !== undefined) {
+      var f = a.porEstrato[estrato];
+      factores.push({ nombre: "Estrato " + estrato, detalle: (f >= 0 ? "+" : "") + Math.round(f * 100) + "%", fraccion: f });
+    }
+
+    // Variables tomadas del ejemplo Rent House: antigüedad y mascotas.
+    var antiguedad = String(entrada.antiguedad || "");
+    if (antiguedad && a.porAntiguedad && a.porAntiguedad[antiguedad] !== undefined) {
+      var fa = a.porAntiguedad[antiguedad];
+      if (fa !== 0) factores.push({ nombre: "Antigüedad " + antiguedad, detalle: (fa >= 0 ? "+" : "") + Math.round(fa * 100) + "%", fraccion: fa });
+    }
+    if (entrada.mascotas && a.mascotas) factores.push({ nombre: "Acepta mascotas", detalle: "+" + Math.round(a.mascotas * 100) + "%", fraccion: a.mascotas });
+    return factores;
+  }
+
   function estimar(entrada, datos, datosPropios) {
     var errores = validar(entrada);
     if (errores.length) return { ok: false, errores: errores };
+    if (!datos || !datos.ciudades || !datos.regiones || !datos.ajustes || !datos.rango) {
+      return { ok: false, errores: ["Faltan los datos de referencia del simulador."] };
+    }
 
     var ciudad = datos.ciudades[entrada.ciudad];
     var usoFallback = false;
@@ -152,32 +187,7 @@
       });
     }
 
-    var a = datos.ajustes;
-    var hab = Math.max(0, Number(entrada.habitaciones || 0));
-    var habExtra = Math.min(Math.max(hab - 1, 0), 4);
-    if (habExtra > 0) factores.push({ nombre: hab + " habitaciones", detalle: "+" + Math.round(a.porHabitacionExtra * 100) + "% por habitación extra", fraccion: a.porHabitacionExtra * habExtra });
-
-    var banos = Math.max(0, Number(entrada.banos || 0));
-    var banoExtra = Math.min(Math.max(banos - 1, 0), 3);
-    if (banoExtra > 0) factores.push({ nombre: banos + " baños", detalle: "+" + Math.round(a.porBanoExtra * 100) + "% por baño extra", fraccion: a.porBanoExtra * banoExtra });
-
-    if (entrada.parqueadero) factores.push({ nombre: "Parqueadero", detalle: "+" + Math.round(a.parqueadero * 100) + "%", fraccion: a.parqueadero });
-    if (entrada.amoblado) factores.push({ nombre: "Amoblado", detalle: "+" + Math.round(a.amoblado * 100) + "%", fraccion: a.amoblado });
-    if (entrada.administracionIncluida) factores.push({ nombre: "Administración incluida", detalle: "+" + Math.round(a.administracionIncluida * 100) + "%", fraccion: a.administracionIncluida });
-
-    var estrato = String(entrada.estrato || "");
-    if (estrato && a.porEstrato[estrato] !== undefined) {
-      var f = a.porEstrato[estrato];
-      factores.push({ nombre: "Estrato " + estrato, detalle: (f >= 0 ? "+" : "") + Math.round(f * 100) + "%", fraccion: f });
-    }
-
-    // Variables tomadas del ejemplo Rent House: antigüedad y mascotas.
-    var antiguedad = String(entrada.antiguedad || "");
-    if (antiguedad && a.porAntiguedad && a.porAntiguedad[antiguedad] !== undefined) {
-      var fa = a.porAntiguedad[antiguedad];
-      if (fa !== 0) factores.push({ nombre: "Antigüedad " + antiguedad, detalle: (fa >= 0 ? "+" : "") + Math.round(fa * 100) + "%", fraccion: fa });
-    }
-    if (entrada.mascotas && a.mascotas) factores.push({ nombre: "Acepta mascotas", detalle: "+" + Math.round(a.mascotas * 100) + "%", fraccion: a.mascotas });
+    factores = factores.concat(factoresAjuste(entrada, datos.ajustes));
 
     var ajusteTotal = factores.reduce(function (s, x) { return s + x.fraccion; }, 0);
     estimado = estimado * (1 + ajusteTotal);
