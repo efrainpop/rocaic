@@ -1007,3 +1007,16 @@ img { display: block; max-width: 100%; }
 .visita-nota{max-width:62rem;margin:1.1rem auto 0;color:var(--blue-light);text-align:center}
 .visita-nota a{color:#fff;font-weight:800;text-decoration:underline}
 @media (max-width:640px){.visita-marco{aspect-ratio:4/5}.visita-miniatura{width:6.8rem}}
+
+/* Portada estilo portal inmobiliario: el buscador es el protagonista */
+.hero .portal-search { background: var(--white); color: var(--text); border-radius: 14px; border-top: 5px solid var(--blue); box-shadow: 0 18px 40px rgb(20 37 66 / .28); padding: 1rem; }
+.hero .search-tab { min-height: 48px; font-weight: 700; }
+.hero .search-submit { min-height: 52px; font-size: 1.05rem; }
+.hero .quick-searches { display: flex; gap: .5rem; overflow-x: auto; white-space: nowrap; padding-bottom: .25rem; }
+.property-card { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+@media (max-width: 700px) {
+  .hero .hero-intro, .hero .hero-tagline { display: none; }
+  .hero .hero-content { padding-top: 1.25rem; }
+  .hero h1 { font-size: 2rem; }
+  .hero .hero-actions { display: none; }
+}
