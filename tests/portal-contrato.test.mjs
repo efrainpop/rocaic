@@ -1,0 +1,53 @@
+// Contratos visibles del portal ROCA (ub-mode + Map/Observe/Build/Compare).
+// No prueban implementación interna: protegen marca, contactos, rutas y
+// estados que un visitante o la app necesitan para funcionar.
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+
+const leer = (ruta) => readFileSync(new URL(`../${ruta}`, import.meta.url), "utf8");
+const index = leer("index.html");
+const simulador = leer("simulador.html");
+const sw = leer("service-worker.js");
+const manifest = JSON.parse(leer("manifest.webmanifest"));
+
+test("portada: marca, Popayán y contactos vigentes", () => {
+  assert.match(index, /ROCA Inmobiliaria &amp; Constructora|Roca Inmobiliaria &amp; Constructora/);
+  assert.match(index, /Popayán, Cauca/);
+  assert.match(index, /3118314902/);
+  assert.match(index, /3246326167/);
+  assert.doesNotMatch(index + simulador, /3164613657|laroca\.minegos\.co|LA ROCA E&R/);
+});
+
+test("portada: buscador y simulador son rutas visibles", () => {
+  assert.match(index, /id="buscador-form"/);
+  assert.match(index, /href="simulador\.html"[^>]*>\s*Simulador de arrendamientos/s);
+  assert.match(simulador, /Estimación comercial, no avalúo/);
+});
+
+test("portada: imagen principal prioritaria no se difiere", () => {
+  const hero = index.match(/<img class="hero-image"[^>]*>/s)?.[0] ?? "";
+  assert.match(hero, /fetchpriority="high"/);
+  assert.doesNotMatch(hero, /loading="lazy"/);
+});
+
+test("PWA: manifiesto instalable y rutas relativas", () => {
+  assert.equal(manifest.name, "ROCA Inmobiliaria & Constructora");
+  assert.equal(manifest.short_name, "ROCA");
+  assert.equal(manifest.display, "standalone");
+  assert.equal(manifest.start_url, "./");
+  assert.ok(manifest.icons.some((icon) => icon.sizes === "512x512"));
+});
+
+test("service worker: cada HTML se guarda bajo su propia ruta", () => {
+  assert.doesNotMatch(sw, /cache\.put\('index\.html', copy\)/);
+  assert.match(sw, /cache\.put\(request, copy\)/);
+  assert.match(sw, /caches\.match\(request, \{ ignoreSearch: true \}\)/);
+});
+
+test("accesibilidad básica: un h1, imágenes con alt y skip link", () => {
+  assert.equal((index.match(/<h1\b/g) ?? []).length, 1);
+  assert.equal((simulador.match(/<h1\b/g) ?? []).length, 1);
+  assert.doesNotMatch(index, /<img(?![^>]*\balt=)[^>]*>/);
+  assert.match(index, /class="skip-link" href="#contenido"/);
+});

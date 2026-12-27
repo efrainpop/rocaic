@@ -44,3 +44,20 @@ de un portal inmobiliario grande, ideas genéricas del sector:
 
 Ni el logo, ni la marca, ni textos, ni imágenes, ni fotos de inmuebles, ni iconos,
 ni el diseño pixel a pixel de Rightmove. Ningún activo de ese sitio está en este portal.
+
+## Registro 2026-12-27 — Map / Observe / Build / Compare
+
+- **Map:** rutas propias revisadas: portada (`index.html`), simulador
+  (`simulador.html`), PWA (`manifest.webmanifest`, `service-worker.js`) y
+  app Android que carga el portal. No se cambió la arquitectura.
+- **Observe:** secciones y estados propios: buscador Comprar/Arrendar,
+  búsquedas rápidas, resultados/filtros, tarjetas/ficha, favoritos,
+  simulador visible, video, galería, visita virtual, contacto y barra móvil.
+  Se verificó un solo `h1`, imágenes con `alt`, skip link y contactos vigentes.
+- **Build:** mejora pequeña y original: la imagen principal ya no se difiere
+  con `loading="lazy"` porque es prioritaria (`fetchpriority="high"`), y el
+  service worker guarda cada HTML bajo su propia ruta para que el simulador
+  no sobrescriba la portada sin internet. Caché PWA v15.
+- **Compare:** pruebas de contrato en `tests/portal-contrato.test.mjs` y
+  verificación en vivo tras publicar. Sin código, diseño, textos ni activos
+  de terceros; la marca y el contenido siguen siendo de ROCA.

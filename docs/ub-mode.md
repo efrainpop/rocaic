@@ -62,3 +62,16 @@ de los ajustes.
   inalcanzable con los datos actuales (todas las confianzas tienen
   amplitud definida); se deja documentado, no se borra el fallback.
 - Pruebas: 14/14. Caché PWA v11.
+
+## Registro 2026-12-27 — portal y app
+
+- TDD: nuevas pruebas de contrato del portal
+  (`tests/portal-contrato.test.mjs`) salieron primero en rojo en dos
+  comportamientos: imagen principal prioritaria diferida y service worker
+  guardando cualquier HTML como `index.html`.
+- Corrección mínima: quitar `loading="lazy"` de la imagen principal y
+  guardar cada HTML bajo su propia ruta, con respaldo a portada solo si la
+  ruta pedida no está en caché. Caché PWA v15.
+- Las pruebas protegen marca Popayán/Cauca, contactos vigentes, ausencia de
+  datos viejos, buscador, botón del simulador, manifiesto instalable y
+  accesibilidad básica. No se afirma CRAP < 10 del DOM completo.
