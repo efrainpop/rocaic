@@ -29,8 +29,14 @@
       <label>Ciudad o municipio
         <select id="ciudad" required></select>
       </label>
-      <label>Zona o barrio (opcional)
-        <input id="zona" type="text" placeholder="Ej.: María Occidente, Centro, Norte" autocomplete="off">
+      <label>Comuna (Popayán)
+        <select id="comuna"><option value="">Todas las comunas</option></select>
+      </label>
+      <label>Barrio (Popayán)
+        <select id="barrio"><option value="">Todos los barrios</option></select>
+      </label>
+      <label>Zona o barrio (otra ciudad, opcional)
+        <input id="zona" type="text" placeholder="Ej.: Centro, Norte" autocomplete="off">
       </label>
       <label>Tipo de inmueble
         <select id="tipo" required>
@@ -50,13 +56,14 @@
       <label>Baños
         <input id="banos" type="number" min="0" max="20" step="1" value="2">
       </label>
-      <label>Estrato (opcional)
+      <label>Estrato del predio (opcional, está en el recibo)
         <select id="estrato">
           <option value="">No sé / no aplica</option>
           <option>1</option><option>2</option><option>3</option>
           <option>4</option><option>5</option><option>6</option>
         </select>
       </label>
+      <p id="estrato-ayuda" class="aviso">El estrato oficial es por predio y aparece en el recibo de servicios; por comuna solo mostramos el predominante como referencia.</p>
       <label class="check"><input id="parqueadero" type="checkbox"> Parqueadero</label>
       <label class="check"><input id="amoblado" type="checkbox"> Amoblado</label>
       <label class="check"><input id="administracion" type="checkbox"> Administración incluida</label>
@@ -81,6 +88,7 @@
     <p><a href="./">Volver al portal</a></p>
   </footer>
 
+  <script src="barrios-popayan.js"></script>
   <script src="datos-simulados.js"></script>
   <script src="datos-propios-roca.js"></script>
   <script src="simulador.js"></script>
@@ -95,13 +103,46 @@
       select.appendChild(op);
     });
 
+    var barriosDatos = window.ROCA_BARRIOS_POPAYAN;
+    var selComuna = document.getElementById("comuna");
+    var selBarrio = document.getElementById("barrio");
+    var ayudaEstrato = document.getElementById("estrato-ayuda");
+    barriosDatos.comunas.forEach(function (c) {
+      var op = document.createElement("option");
+      op.value = String(c.comuna);
+      op.textContent = "Comuna " + c.comuna + " · estrato predominante " + c.estratoPredominante;
+      selComuna.appendChild(op);
+    });
+    function llenarBarrios() {
+      var comuna = selComuna.value;
+      selBarrio.innerHTML = '<option value="">Todos los barrios</option>';
+      barriosDatos.comunas.forEach(function (c) {
+        if (comuna && String(c.comuna) !== comuna) return;
+        var grupo = document.createElement("optgroup");
+        grupo.label = "Comuna " + c.comuna;
+        c.barrios.forEach(function (b) {
+          var op = document.createElement("option");
+          op.value = b + " (Comuna " + c.comuna + ")";
+          op.textContent = b;
+          grupo.appendChild(op);
+        });
+        selBarrio.appendChild(grupo);
+      });
+      var elegida = barriosDatos.comunas.filter(function (c) { return String(c.comuna) === comuna; })[0];
+      ayudaEstrato.textContent = elegida
+        ? "Comuna " + elegida.comuna + ": estrato predominante " + elegida.estratoPredominante + ". El estrato oficial de tu predio está en el recibo de servicios; elige ese arriba."
+        : "El estrato oficial es por predio y aparece en el recibo de servicios; por comuna solo mostramos el predominante como referencia.";
+    }
+    selComuna.addEventListener("change", llenarBarrios);
+    llenarBarrios();
+
     function pesos(v) { return "$" + v.toLocaleString("es-CO"); }
 
     document.getElementById("formulario").addEventListener("submit", function (ev) {
       ev.preventDefault();
       var entrada = {
         ciudad: select.value,
-        zona: document.getElementById("zona").value.trim(),
+        zona: (select.value === "Popayán" && selBarrio.value) ? selBarrio.value : document.getElementById("zona").value.trim(),
         tipo: document.getElementById("tipo").value,
         area: Number(document.getElementById("area").value),
         habitaciones: Number(document.getElementById("habitaciones").value),
