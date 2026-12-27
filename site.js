@@ -12,7 +12,15 @@ if (heroImage.complete && heroImage.naturalWidth === 0) {
 // App instalable (PWA): registro del service worker y botón «Instalar app».
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('service-worker.js').catch(() => {});
+    let recargandoPorActualizacion = false;
+    navigator.serviceWorker.addEventListener('controllerchange', () => {
+      if (recargandoPorActualizacion) return;
+      recargandoPorActualizacion = true;
+      window.location.reload();
+    });
+    navigator.serviceWorker.register('service-worker.js', { updateViaCache: 'none' })
+      .then((registro) => registro.update())
+      .catch(() => {});
   });
 }
 
