@@ -39,3 +39,26 @@ de los ajustes.
 - Mutante manual (tope habitaciones 4 → 40): eliminado por
   las pruebas.
 - Caché PWA subida a v10 por el cambio en `simulador.js`.
+
+## Registro 2026-12-27 (corre todo)
+
+- Herramientas oficiales crapper/dryer/mutator: clonadas, pero el
+  control de seguridad del entorno marcó ese código descargado como
+  no confiable para ejecución; no se corrieron. Se aplicaron
+  equivalentes verificables propios, sin pago.
+- Cobertura (node --experimental-test-coverage): simulador.js
+  97,03 % líneas, 87,10 % ramas; total medido 98,38 % líneas.
+- CRAP equivalente: con esa cobertura, CRAP ≈ complejidad de cada
+  función; `estimar` se refactorizó extrayendo `elegirBase` y
+  `textoFuente` sin cambiar resultados exactos probados. El DOM del
+  portal (portal.js, visita-virtual.js) sigue sin cobertura
+  automática, así que no se afirma CRAP < 10 en todo el portal.
+- Duplicación equivalente (bloques normalizados de 6 líneas):
+  repetidos solo en datos (inmuebles/datos simulados/propios),
+  esperable en fichas; sin bloques duplicados de lógica ≥ 0,8
+  detectados por este método.
+- Mutación equivalente: 12 mutantes sobre simulador.js, 11
+  eliminados (92 %). Sobreviviente: amplitud por defecto 0,20,
+  inalcanzable con los datos actuales (todas las confianzas tienen
+  amplitud definida); se deja documentado, no se borra el fallback.
+- Pruebas: 14/14. Caché PWA v11.

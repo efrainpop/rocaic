@@ -127,6 +127,32 @@
     return factores;
   }
 
+  function textoFuente(fuenteDatos, propios) {
+    var n = propios ? propios.registros : 0;
+    if (fuenteDatos === "propios-actuales") return "Datos propios ROCA, canon de referencia confirmado 2026-12-26 (" + n + " registro(s)); sin disponibilidad, no oferta vigente";
+    if (fuenteDatos === "propios-historicos") return "Datos propios ROCA, fichas 2024 (" + n + " registro(s)); no precio vigente";
+    if (fuenteDatos === "propios-actuales+simulados") return "Datos propios ROCA, canon de referencia confirmado 2026-12-26 sin disponibilidad (" + n + " registro(s)) + datos simulados; no oferta vigente";
+    if (fuenteDatos === "propios-historicos+simulados") return "Datos propios ROCA 2024 (" + n + " registro(s)) + datos simulados";
+    return "Datos simulados de demostración";
+  }
+
+  function elegirBase(entrada, datos, propios) {
+    var ciudad = datos.ciudades[entrada.ciudad];
+    if (propios && propios.modo === "m2") {
+      return { baseM2: propios.baseM2, usoFallback: false,
+        confianza: propios.vigencia === "actual" && propios.registros >= 2 ? "media" : "baja",
+        fuenteDatos: propios.vigencia === "actual" ? "propios-actuales" : "propios-historicos" };
+    }
+    if (ciudad && ciudad.baseM2[entrada.tipo]) {
+      return { baseM2: ciudad.baseM2[entrada.tipo], usoFallback: false,
+        confianza: ciudad.confianza || "media", fuenteDatos: "simulados" };
+    }
+    var region = (ciudad && ciudad.region) || entrada.region || "Otra";
+    var datosRegion = datos.regiones[region] || datos.regiones["Otra"];
+    return { baseM2: datosRegion.baseM2[entrada.tipo], usoFallback: true,
+      confianza: "baja", fuenteDatos: "simulados" };
+  }
+
   function estimar(entrada, datos, datosPropios) {
     var errores = validar(entrada);
     if (errores.length) return { ok: false, errores: errores };
@@ -134,28 +160,10 @@
       return { ok: false, errores: ["Faltan los datos de referencia del simulador."] };
     }
 
-    var ciudad = datos.ciudades[entrada.ciudad];
-    var usoFallback = false;
-    var baseM2, confianza;
-    // 1) Datos propios ROCA primero (Popayán: canon actual 2026-12-26
-    // o fichas históricas 2024 según el tipo).
     var propios = comparablesPropios(entrada, datosPropios);
-    var fuenteDatos = "simulados";
-    if (propios && propios.modo === "m2") {
-      baseM2 = propios.baseM2;
-      confianza = propios.vigencia === "actual" && propios.registros >= 2 ? "media" : "baja";
-      fuenteDatos = propios.vigencia === "actual" ? "propios-actuales" : "propios-historicos";
-    } else if (ciudad && ciudad.baseM2[entrada.tipo]) {
-      baseM2 = ciudad.baseM2[entrada.tipo];
-      confianza = ciudad.confianza || "media";
-    } else {
-      // Fallback geográfico por región.
-      var region = (ciudad && ciudad.region) || entrada.region || "Otra";
-      var datosRegion = datos.regiones[region] || datos.regiones["Otra"];
-      baseM2 = datosRegion.baseM2[entrada.tipo];
-      confianza = "baja";
-      usoFallback = true;
-    }
+    var base = elegirBase(entrada, datos, propios);
+    var baseM2 = base.baseM2, confianza = base.confianza;
+    var usoFallback = base.usoFallback, fuenteDatos = base.fuenteDatos;
     if (!baseM2) return { ok: false, errores: ["Tipo de inmueble no soportado."] };
 
     var area = Number(entrada.area);
@@ -216,15 +224,7 @@
         precioM2Estimado: Math.round(estimado / area),
         amplitudRangoPct: Math.round(amplitud * 100),
         ajusteTotalPct: Math.round(ajusteTotal * 100),
-        fuente: fuenteDatos === "propios-actuales"
-          ? "Datos propios ROCA, canon de referencia confirmado 2026-12-26 (" + propios.registros + " registro(s)); sin disponibilidad, no oferta vigente"
-          : fuenteDatos === "propios-historicos"
-            ? "Datos propios ROCA, fichas 2024 (" + propios.registros + " registro(s)); no precio vigente"
-            : fuenteDatos === "propios-actuales+simulados"
-              ? "Datos propios ROCA, canon de referencia confirmado 2026-12-26 sin disponibilidad (" + propios.registros + " registro(s)) + datos simulados; no oferta vigente"
-              : fuenteDatos === "propios-historicos+simulados"
-                ? "Datos propios ROCA 2024 (" + propios.registros + " registro(s)) + datos simulados"
-                : "Datos simulados de demostración"
+        fuente: textoFuente(fuenteDatos, propios)
       },
       factores: factores
     };

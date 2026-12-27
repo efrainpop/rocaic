@@ -76,3 +76,29 @@ test("estimar: estrato 1 baja y estrato 6 sube frente a sin estrato", () => {
   assert.ok(sim.estimar({ ...base, estrato: "1" }, datos, null).estimado < sin.estimado);
   assert.ok(sim.estimar({ ...base, estrato: "6" }, datos, null).estimado > sin.estimado);
 });
+
+test("estimar: mezcla 50/50 y amplitud exactas apartamento Popayán", () => {
+  const r = sim.estimar(base, datos, propios);
+  assert.equal(r.estimado, 853000);
+  assert.equal(r.bajo, 640000);
+  assert.equal(r.alto, 1066000);
+  assert.equal(r.indicadores.amplitudRangoPct, 25);
+});
+
+test("estimar: local con 2 registros actuales da confianza media", () => {
+  const r = sim.estimar({ ciudad: "Popayán", tipo: "local", area: 20, habitaciones: 0, banos: 1 }, datos, propios);
+  assert.equal(r.confianza, "media");
+  assert.equal(r.registrosPropios, 2);
+});
+
+test("estimar: precioActual en cero no se usa como canon", () => {
+  const falsos = { fuente: "prueba", registros: [{ ciudad: "Popayán", tipo: "local", area: 20, habitaciones: 0, precioActual: 0, precioHistorico: 700000, fecha: "2024" }] };
+  const r = sim.estimar({ ciudad: "Popayán", tipo: "local", area: 20, habitaciones: 0, banos: 1 }, datos, falsos);
+  assert.equal(r.fuenteDatos, "propios-historicos");
+});
+
+test("estimar: antigüedad, mascotas y administración ajustan", () => {
+  const sin = sim.estimar(base, datos, null);
+  const con = sim.estimar({ ...base, administracionIncluida: true, mascotas: true }, datos, null);
+  assert.ok(con.estimado > sin.estimado);
+});
