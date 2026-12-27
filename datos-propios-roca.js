@@ -11,9 +11,18 @@
 (function (global) {
   "use strict";
   var DATOS_PROPIOS = {
-    version: "propios-2026-12-26",
+    version: "muestra-popayan-2026-12-28",
     fuente: "ROCA Inmobiliaria & Constructora, fichas internas",
-    aviso: "Datos propios ROCA: cánones de referencia 2026-12-26 sin disponibilidad (no oferta vigente) y fichas históricas 2024",
+    aviso: "Simulador basado en muestras de mercado en Popayán (agregados anonimizados) y referencias ROCA. Estimación comercial, no avalúo",
+    // Agregado anonimizado de muestra en Popayán: sin enlaces, fotos,
+    // textos, nombres ni direcciones. Solo apartamentos (17 muestras);
+    // mediana de canon $1.500.000, área mediana 90 m² y precio/m²
+    // mediano recortado $15.000 para reducir extremos.
+    agregadosMuestra: {
+      "Popayán": {
+        apartamento: { muestras: 17, canonMediano: 1500000, areaMediana: 90, precioM2: 15000, fecha: "2026-12-28" }
+      }
+    },
     registros: [
       {
         ciudad: "Popayán",

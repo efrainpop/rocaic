@@ -77,12 +77,16 @@ test("estimar: estrato 1 baja y estrato 6 sube frente a sin estrato", () => {
   assert.ok(sim.estimar({ ...base, estrato: "6" }, datos, null).estimado > sin.estimado);
 });
 
-test("estimar: mezcla 50/50 y amplitud exactas apartamento Popayán", () => {
+test("estimar: apartamento Popayán usa muestra agregada anonimizada", () => {
   const r = sim.estimar(base, datos, propios);
-  assert.equal(r.estimado, 853000);
-  assert.equal(r.bajo, 640000);
-  assert.equal(r.alto, 1066000);
-  assert.equal(r.indicadores.amplitudRangoPct, 25);
+  assert.equal(r.fuenteDatos, "muestra-popayan");
+  assert.equal(r.registrosPropios, 17);
+  assert.equal(r.baseM2, 15000);
+  assert.equal(r.estimado, 1017000);
+  assert.equal(r.bajo, 864000);
+  assert.equal(r.alto, 1170000);
+  assert.match(r.indicadores.fuente, /muestras de mercado en Popayán/);
+  assert.doesNotMatch(r.indicadores.fuente, /https?:/);
 });
 
 test("estimar: local con 2 registros actuales da confianza media", () => {

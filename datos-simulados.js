@@ -47,7 +47,7 @@
       porAntiguedad: { "nuevo": 0.08, "1-5": 0.04, "6-10": 0, "11-20": -0.05, "mas-20": -0.10 }
     },
     // Esquema compatible con las columnas del ejemplo Rent House
-    // (fincaraiz.csv / ciencuadras.csv, 2024). Solo estructura:
+    // (ejemplo histórico 2024). Solo estructura:
     // NO se usan sus precios, URLs ni coordenadas como datos vigentes.
     esquemaEjemploRentHouse: {
       columnasOrigen: ["estrato", "url", "tipo", "baths", "rooms", "area", "precio", "antiguedad", "ciudad", "departamento", "lat", "long"],

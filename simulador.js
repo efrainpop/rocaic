@@ -127,7 +127,15 @@
     return factores;
   }
 
+  function agregadoMuestra(entrada, datosPropios) {
+    var porCiudad = datosPropios && datosPropios.agregadosMuestra && datosPropios.agregadosMuestra[entrada.ciudad];
+    var a = porCiudad && porCiudad[entrada.tipo];
+    if (!a || !(a.precioM2 > 0) || !(a.muestras > 0)) return null;
+    return { modo: "muestra", baseM2: a.precioM2, registros: a.muestras, fechas: [a.fecha] };
+  }
+
   function textoFuente(fuenteDatos, propios) {
+    if (fuenteDatos === "muestra-popayan") return "Simulador basado en muestras de mercado en Popayán (" + (propios ? propios.registros : 0) + " apartamentos, agregado anonimizado). Estimación comercial, no avalúo";
     var n = propios ? propios.registros : 0;
     if (fuenteDatos === "propios-actuales") return "Datos propios ROCA, canon de referencia confirmado 2026-12-26 (" + n + " registro(s)); sin disponibilidad, no oferta vigente";
     if (fuenteDatos === "propios-historicos") return "Datos propios ROCA, fichas 2024 (" + n + " registro(s)); no precio vigente";
@@ -138,6 +146,9 @@
 
   function elegirBase(entrada, datos, propios) {
     var ciudad = datos.ciudades[entrada.ciudad];
+    if (propios && propios.modo === "muestra") {
+      return { baseM2: propios.baseM2, usoFallback: false, confianza: "media", fuenteDatos: "muestra-popayan" };
+    }
     if (propios && propios.modo === "m2") {
       return { baseM2: propios.baseM2, usoFallback: false,
         confianza: propios.vigencia === "actual" && propios.registros >= 2 ? "media" : "baja",
@@ -160,7 +171,7 @@
       return { ok: false, errores: ["Faltan los datos de referencia del simulador."] };
     }
 
-    var propios = comparablesPropios(entrada, datosPropios);
+    var propios = agregadoMuestra(entrada, datosPropios) || comparablesPropios(entrada, datosPropios);
     var base = elegirBase(entrada, datos, propios);
     var baseM2 = base.baseM2, confianza = base.confianza;
     var usoFallback = base.usoFallback, fuenteDatos = base.fuenteDatos;
@@ -169,7 +180,8 @@
     var area = Number(entrada.area);
     var estimado = baseM2 * area;
     var factores = [{
-      nombre: (fuenteDatos.indexOf("propios-") === 0
+      nombre: (fuenteDatos === "muestra-popayan"
+        ? "Base muestra de mercado " : fuenteDatos.indexOf("propios-") === 0
         ? "Base datos propios ROCA " : "Base simulada ") + entrada.ciudad + " · " + entrada.tipo,
       detalle: "$" + baseM2.toLocaleString("es-CO") + " por m² × " + area + " m²",
       fraccion: 0
@@ -203,7 +215,7 @@
     var amplitud = datos.rango[confianza] || 0.20;
     return {
       ok: true,
-      simulado: fuenteDatos !== "propios-historicos" && fuenteDatos !== "propios-actuales",
+      simulado: fuenteDatos !== "propios-historicos" && fuenteDatos !== "propios-actuales" && fuenteDatos !== "muestra-popayan",
       fuenteDatos: fuenteDatos,
       registrosPropios: propios ? propios.registros : 0,
       fechasPropias: propios ? propios.fechas : [],
