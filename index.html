@@ -3,12 +3,20 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Roca Inmobiliaria &amp; Constructora | Administración de arriendos y contratos en Popayán, Cauca</title>
-  <meta name="description" content="Administración de arriendos, contratos de arrendamiento, ventas, avalúos, remodelaciones y construcción en Popayán, Cauca. Escríbenos por WhatsApp.">
+  <title>ROCA Inmobiliaria &amp; Constructora | Arriendos y contratos en Popayán</title>
+  <meta name="description" content="ROCA administra arriendos en Popayán por el 10 % del canon y redacta contratos desde $50.000. Ventas, avalúos y construcción en Cauca.">
+  <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+  <meta name="geo.region" content="CO-CAU">
+  <meta name="geo.placename" content="Popayán">
   <meta name="theme-color" content="#35528c">
   <meta property="og:site_name" content="Roca Inmobiliaria &amp; Constructora">
-  <meta property="og:title" content="Roca Inmobiliaria &amp; Constructora | Administración de arriendos y contratos en Popayán, Cauca">
-  <meta property="og:description" content="Administración de arriendos, contratos de arrendamiento, ventas, avalúos, remodelaciones y construcción en Popayán, Cauca. Escríbenos por WhatsApp.">
+  <meta property="og:title" content="ROCA Inmobiliaria &amp; Constructora | Arriendos y contratos en Popayán">
+  <meta property="og:description" content="Administración de arriendos por el 10 % del canon, contratos desde $50.000, ventas, avalúos y construcción en Popayán, Cauca.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="ROCA Inmobiliaria &amp; Constructora | Arriendos y contratos en Popayán">
+  <meta name="twitter:description" content="Administración de arriendos por el 10 % del canon y contratos desde $50.000 en Popayán, Cauca.">
+  <meta name="twitter:image" content="https://efrainpop.github.io/rocaic/img/roca-compartir.png">
+  <meta name="twitter:image:alt" content="Logo de ROCA Inmobiliaria &amp; Constructora">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="es_CO">
   <meta property="og:url" content="https://efrainpop.github.io/rocaic/">
@@ -49,7 +57,20 @@
       "addressRegion": "Cauca",
       "addressCountry": "CO"
     },
-    "areaServed": "Popayán, Cauca, Colombia",
+    "areaServed": {"@type": "City", "name": "Popayán", "containedInPlace": {"@type": "AdministrativeArea", "name": "Cauca, Colombia"}},
+    "contactPoint": [
+      {"@type": "ContactPoint", "telephone": "+57 3118314902", "contactType": "customer service", "areaServed": "CO", "availableLanguage": "es"},
+      {"@type": "ContactPoint", "telephone": "+57 3246326167", "contactType": "customer service", "areaServed": "CO", "availableLanguage": "es"}
+    ],
+    "hasOfferCatalog": {
+      "@type": "OfferCatalog",
+      "name": "Servicios ROCA en Popayán",
+      "itemListElement": [
+        {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Administración de arriendos en Popayán", "description": "Administración por el 10 % del canon, selección verificada en centrales de riesgo e inventario con fotos. Aseguradora opcional por 3 % adicional."}},
+        {"@type": "Offer", "priceCurrency": "COP", "price": "50000", "itemOffered": {"@type": "Service", "name": "Contrato de arrendamiento básico"}},
+        {"@type": "Offer", "priceCurrency": "COP", "price": "80000", "itemOffered": {"@type": "Service", "name": "Contrato de arrendamiento completo con inventario"}}
+      ]
+    },
     "sameAs": [
       "https://www.facebook.com/inmobiliariaRocaeyr",
       "https://www.instagram.com/larocaeyr/"
@@ -75,6 +96,15 @@
       }
     ]
   }
+  </script>
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+    {"@type":"Question","name":"¿Cuánto cobra ROCA por administrar un arriendo en Popayán?","acceptedAnswer":{"@type":"Answer","text":"El 10 % del canon mensual. El respaldo de aseguradora es opcional y cuesta un 3 % adicional a cargo del propietario."}},
+    {"@type":"Question","name":"¿Qué incluye la administración de arriendos?","acceptedAnswer":{"@type":"Answer","text":"Selección de arrendatarios con verificación de capacidad de pago y centrales de riesgo, y entrega del inmueble con inventario y anexo fotográfico."}},
+    {"@type":"Question","name":"¿Cuánto cuesta un contrato de arrendamiento?","acceptedAnswer":{"@type":"Answer","text":"El básico cuesta $50.000 COP y el completo con inventario $80.000 COP. La entrega es en menos de 24 horas hábiles."}},
+    {"@type":"Question","name":"¿Dónde está ROCA Inmobiliaria & Constructora?","acceptedAnswer":{"@type":"Answer","text":"En Cl. 75 Nte. #5-41, Rincón de la Aldea, Popayán, Cauca. WhatsApp +57 311 831 4902 y llamadas +57 324 632 6167."}},
+    {"@type":"Question","name":"¿El simulador de arriendo es un avalúo?","acceptedAnswer":{"@type":"Answer","text":"No. Es una estimación comercial orientativa basada en muestras de mercado en Popayán; el canon real depende del inmueble."}}
+  ]}
   </script>
 </head>
 <body>
@@ -111,8 +141,6 @@
     <section class="hero" id="inicio" aria-labelledby="hero-title">
       <!-- PORTADA. Cambia la foto en src y srcset, y actualiza su descripción en alt. Edita los textos en el bloque hero-content. -->
       <img class="hero-image" src="img/portada.webp"
-        srcset="/.netlify/images?url=/img/portada.webp&amp;w=720&amp;fm=webp 720w, /.netlify/images?url=/img/portada.webp&amp;w=1200&amp;fm=webp 1200w, /.netlify/images?url=/img/portada.webp&amp;w=1800&amp;fm=webp 1800w"
-        sizes="(min-width: 780px) 90vw, 100vw"
         data-image-fallback width="1800" height="1013" alt="Fachada ilustrativa de una casa contemporánea de piedra y madera" fetchpriority="high" decoding="async">
       <div class="shell hero-content">
         <p class="hero-location"><svg class="icon" aria-hidden="true"><use href="icons.svg#pin"/></svg> Popayán, Cauca</p>
@@ -513,6 +541,23 @@
         </div>
         <div class="visita-miniaturas" id="visita-miniaturas" aria-label="Espacios de la visita virtual"></div>
         <p class="visita-nota">Esta es una visita de ejemplo. ¿Quieres la visita virtual de un inmueble en venta o arriendo, o que armemos la de tu casa, apartamento o local para arrendarlo más rápido? <a href="https://wa.me/573118314902?text=Hola%20ROCA,%20quiero%20informaci%C3%B3n%20sobre%20la%20visita%20virtual%20de%20un%20inmueble.">Escríbenos por WhatsApp</a>.</p>
+      </div>
+    </section>
+
+    <section class="section faq" id="preguntas" aria-labelledby="faq-title">
+      <div class="shell">
+        <div class="section-heading">
+          <span class="heading-rule" aria-hidden="true"></span>
+          <h2 id="faq-title">Preguntas frecuentes en Popayán</h2>
+          <p>Respuestas directas sobre administración de arriendos, contratos y el simulador de ROCA.</p>
+        </div>
+        <div class="faq-list">
+          <details><summary>¿Cuánto cobra ROCA por administrar un arriendo en Popayán?</summary><p>El 10 % del canon mensual. El respaldo de aseguradora es opcional y cuesta un 3 % adicional a cargo del propietario.</p></details>
+          <details><summary>¿Qué incluye la administración de arriendos?</summary><p>Selección de arrendatarios con verificación de capacidad de pago y centrales de riesgo, y entrega del inmueble con inventario y anexo fotográfico.</p></details>
+          <details><summary>¿Cuánto cuesta un contrato de arrendamiento?</summary><p>El básico cuesta $50.000 COP y el completo con inventario $80.000 COP. La entrega es en menos de 24 horas hábiles.</p></details>
+          <details><summary>¿Dónde está ROCA Inmobiliaria &amp; Constructora?</summary><p>En Cl. 75 Nte. #5-41, Rincón de la Aldea, Popayán, Cauca. WhatsApp +57 311 831 4902 y llamadas +57 324 632 6167.</p></details>
+          <details><summary>¿El simulador de arriendo es un avalúo?</summary><p>No. Es una estimación comercial orientativa basada en muestras de mercado en Popayán; el canon real depende del inmueble.</p></details>
+        </div>
       </div>
     </section>
 

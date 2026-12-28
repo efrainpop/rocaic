@@ -1053,3 +1053,10 @@ img { display: block; max-width: 100%; }
   .simulator-cta { padding: .95rem; }
   .hero .simulator-button { width: 100%; }
 }
+
+
+/* Preguntas frecuentes: contenido local visible y accesible con teclado. */
+.faq-list { display: grid; gap: .75rem; max-width: 58rem; }
+.faq-list details { border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); padding: 1rem 1.1rem; }
+.faq-list summary { cursor: pointer; font-weight: 750; color: var(--navy); }
+.faq-list details p { margin-top: .65rem; color: var(--muted); }

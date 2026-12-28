@@ -51,3 +51,20 @@ test("accesibilidad básica: un h1, imágenes con alt y skip link", () => {
   assert.doesNotMatch(index, /<img(?![^>]*\balt=)[^>]*>/);
   assert.match(index, /class="skip-link" href="#contenido"/);
 });
+
+test("SEO local: metadatos, schema, FAQ, robots y sitemap", () => {
+  const robots = leer("robots.txt");
+  const sitemap = leer("sitemap.xml");
+  assert.match(index, /<title>ROCA Inmobiliaria &amp; Constructora \| Arriendos y contratos en Popayán<\/title>/);
+  assert.match(index, /rel="canonical" href="https:\/\/efrainpop\.github\.io\/rocaic\//);
+  assert.match(index, /name="twitter:card" content="summary_large_image"/);
+  assert.match(index, /"@type": "RealEstateAgent"/);
+  assert.match(index, /"@type":"FAQPage"/);
+  assert.match(index, /id="preguntas"/);
+  assert.match(simulador, /<title>Simulador de arriendo en Popayán/);
+  assert.match(simulador, /rel="canonical" href="https:\/\/efrainpop\.github\.io\/rocaic\/simulador\.html"/);
+  assert.match(simulador, /"@type":"WebApplication"/);
+  assert.match(robots, /Sitemap: https:\/\/efrainpop\.github\.io\/rocaic\/sitemap\.xml/);
+  assert.match(sitemap, /simulador\.html/);
+  assert.doesNotMatch(index, /\.netlify\/images/);
+});
