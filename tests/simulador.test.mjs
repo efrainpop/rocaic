@@ -109,3 +109,16 @@ test("estimar: antigüedad, mascotas y administración ajustan", () => {
   const con = sim.estimar({ ...base, administracionIncluida: true, mascotas: true }, datos, null);
   assert.ok(con.estimado > sin.estimado);
 });
+
+test("muestra 57: cobertura y separación vivienda/comercial sin fuentes", () => {
+  assert.equal(propios.muestraGeneral.registros, 57);
+  assert.deepEqual(propios.muestraGeneral.cobertura, { area: 50, habitaciones: 44, banos: 34, barrio: 28, estrato: 20 });
+  const apto = sim.estimar(base, datos, propios);
+  assert.equal(apto.grupo, "vivienda");
+  assert.match(apto.indicadores.fuente, /57 registros/);
+  assert.match(apto.indicadores.fuente, /vivienda y comercial separados/);
+  assert.doesNotMatch(JSON.stringify(apto), /https?:\/\//);
+  const local = sim.estimar({ ciudad: "Popayán", tipo: "local", area: 20, habitaciones: 0, banos: 1 }, datos, propios);
+  assert.equal(local.grupo, "comercial");
+  assert.ok(local.factores.some(f => /no se recalibra/.test(f.detalle)));
+});

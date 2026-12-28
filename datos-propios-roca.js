@@ -11,13 +11,29 @@
 (function (global) {
   "use strict";
   var DATOS_PROPIOS = {
-    version: "muestra-popayan-2026-12-28",
+    version: "muestra-popayan-2026-12-28-57",
     fuente: "ROCA Inmobiliaria & Constructora, fichas internas",
     aviso: "Simulador basado en muestras de mercado en Popayán (agregados anonimizados) y referencias ROCA. Estimación comercial, no avalúo",
     // Agregado anonimizado de muestra en Popayán: sin enlaces, fotos,
     // textos, nombres ni direcciones. Solo apartamentos (17 muestras);
     // mediana de canon $1.500.000, área mediana 90 m² y precio/m²
     // mediano recortado $15.000 para reducir extremos.
+    // Revisión agregada aportada el 2026-12-28: 57 registros únicos de
+    // arriendo en Popayán. El resumen no trae medianas por tipo, así que
+    // NO se recalibra ningún precio con las 5 filas de ejemplo ni se
+    // mezclan vivienda y comercial. Solo se usa la cobertura para
+    // transparentar confianza y límites. Sin fuentes, enlaces ni datos
+    // de terceros en la página/app.
+    muestraGeneral: {
+      registros: 57,
+      fecha: "2026-12-28",
+      cobertura: { area: 50, habitaciones: 44, banos: 34, barrio: 28, estrato: 20 },
+      grupos: {
+        vivienda: ["apartamento", "apartaestudio", "casa", "habitacion"],
+        comercial: ["local", "bodega"]
+      },
+      nota: "Vivienda y comercial se mantienen separados; sin mediana por tipo en el resumen no se inventa una base nueva."
+    },
     agregadosMuestra: {
       "Popayán": {
         apartamento: { muestras: 17, canonMediano: 1500000, areaMediana: 90, precioM2: 15000, fecha: "2026-12-28" }

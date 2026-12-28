@@ -128,15 +128,30 @@
     return factores;
   }
 
+  function grupoTipo(tipo, datosPropios) {
+    var grupos = datosPropios && datosPropios.muestraGeneral && datosPropios.muestraGeneral.grupos;
+    if (grupos) {
+      if ((grupos.vivienda || []).indexOf(tipo) >= 0) return "vivienda";
+      if ((grupos.comercial || []).indexOf(tipo) >= 0) return "comercial";
+    }
+    return tipo === "local" || tipo === "bodega" ? "comercial" : "vivienda";
+  }
+
   function agregadoMuestra(entrada, datosPropios) {
     var porCiudad = datosPropios && datosPropios.agregadosMuestra && datosPropios.agregadosMuestra[entrada.ciudad];
     var a = porCiudad && porCiudad[entrada.tipo];
     if (!a || !(a.precioM2 > 0) || !(a.muestras > 0)) return null;
-    return { modo: "muestra", baseM2: a.precioM2, registros: a.muestras, fechas: [a.fecha] };
+    return { modo: "muestra", baseM2: a.precioM2, registros: a.muestras, fechas: [a.fecha],
+      grupo: grupoTipo(entrada.tipo, datosPropios),
+      muestraGeneral: datosPropios.muestraGeneral || null };
   }
 
   function textoFuente(fuenteDatos, propios) {
-    if (fuenteDatos === "muestra-popayan") return "Simulador basado en muestras de mercado en Popayán (" + (propios ? propios.registros : 0) + " apartamentos, agregado anonimizado). Estimación comercial, no avalúo";
+    if (fuenteDatos === "muestra-popayan") {
+      var g = propios && propios.muestraGeneral;
+      var extra = g ? "; revisión de " + g.registros + " registros en Popayán, vivienda y comercial separados, cobertura área " + g.cobertura.area + "/" + g.registros + ", barrio " + g.cobertura.barrio + "/" + g.registros + ", estrato " + g.cobertura.estrato + "/" + g.registros : "";
+      return "Simulador basado en muestras de mercado en Popayán (" + (propios ? propios.registros : 0) + " apartamentos, agregado anonimizado" + extra + "). Estimación comercial, no avalúo";
+    }
     var n = propios ? propios.registros : 0;
     if (fuenteDatos === "propios-actuales") return "Datos propios ROCA, canon de referencia confirmado 2026-12-26 (" + n + " registro(s)); sin disponibilidad, no oferta vigente";
     if (fuenteDatos === "propios-historicos") return "Datos propios ROCA, fichas 2024 (" + n + " registro(s)); no precio vigente";
@@ -208,6 +223,14 @@
       });
     }
 
+    if (datosPropios && datosPropios.muestraGeneral && fuenteDatos !== "muestra-popayan") {
+      var mg = datosPropios.muestraGeneral;
+      factores.push({
+        nombre: "Muestra Popayán revisada (" + grupoTipo(entrada.tipo, datosPropios) + ")",
+        detalle: mg.registros + " registros agregados; vivienda y comercial separados. Sin mediana por tipo suficiente en el resumen, este tipo no se recalibra con filas sueltas",
+        fraccion: 0
+      });
+    }
     factores = factores.concat(factoresAjuste(entrada, datos.ajustes));
 
     var ajusteTotal = factores.reduce(function (s, x) { return s + x.fraccion; }, 0);
@@ -219,6 +242,8 @@
       simulado: fuenteDatos !== "propios-historicos" && fuenteDatos !== "propios-actuales" && fuenteDatos !== "muestra-popayan",
       fuenteDatos: fuenteDatos,
       registrosPropios: propios ? propios.registros : 0,
+      grupo: grupoTipo(entrada.tipo, datosPropios),
+      muestraGeneral: datosPropios && datosPropios.muestraGeneral ? datosPropios.muestraGeneral : null,
       fechasPropias: propios ? propios.fechas : [],
       aviso: "Estimación comercial, no avalúo",
       ciudad: entrada.ciudad,
