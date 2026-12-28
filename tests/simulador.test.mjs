@@ -122,3 +122,62 @@ test("muestra 57: cobertura y separación vivienda/comercial sin fuentes", () =>
   assert.equal(local.grupo, "comercial");
   assert.ok(local.factores.some(f => /no se recalibra/.test(f.detalle)));
 });
+
+test("no regresión Popayán: base 60 m² estrato 3 exacto antes/después", () => {
+  const r = sim.estimar({ ...base, estrato: "3" }, datos, propios);
+  assert.equal(r.estimado, 972000);
+  assert.equal(r.bajo, 826000);
+  assert.equal(r.alto, 1118000);
+  assert.equal(r.confianza, "media");
+  assert.equal(r.fuenteDatos, "muestra-popayan");
+  assert.equal(r.usoFallback, false);
+  assert.ok(!r.factores.some(f => /Recorte del multiplicador/.test(f.nombre)));
+});
+
+test("extremo: todos los extras activan techo 2.0 con trazabilidad", () => {
+  const r = sim.estimar({ ...base, habitaciones: 20, banos: 20, estrato: "6",
+    parqueadero: true, amoblado: true, administracionIncluida: true,
+    antiguedad: "nuevo", mascotas: true }, datos, propios);
+  assert.equal(r.indicadores.multiplicadorAjuste, 2.0);
+  assert.equal(r.estimado, 1800000); // 15000*60*2.0, antes 1881000 sin techo
+  assert.ok(r.factores.some(f => /Recorte del multiplicador/.test(f.nombre) && /techo 2\.0/.test(f.detalle)));
+});
+
+test("piso 0.3: ajuste muy negativo no hunde el estimado", () => {
+  const d = JSON.parse(JSON.stringify(datos));
+  d.ajustes.porEstrato["1"] = -0.95;
+  const r = sim.estimar({ ...base, habitaciones: 1, banos: 1, estrato: "1" }, d, null);
+  assert.equal(r.indicadores.multiplicadorAjuste, 0.3);
+  assert.ok(r.factores.some(f => /piso 0\.3/.test(f.detalle)));
+});
+
+test("fallback regional: sin base directa en ciudad usa región", () => {
+  const d = JSON.parse(JSON.stringify(datos));
+  delete d.ciudades["Popayán"].baseM2.apartamento;
+  const r = sim.estimar({ ...base, estrato: "3" }, d, null);
+  assert.equal(r.ok, true);
+  assert.equal(r.usoFallback, true);
+  assert.equal(r.confianza, "baja");
+  assert.equal(r.fuenteDatos, "simulados");
+  assert.equal(r.baseM2, 9000);
+  assert.equal(r.estimado, 583000);
+});
+
+test("fallback sin base regional: error con trazabilidad, sin excepción", () => {
+  const r = sim.estimar({ ciudad: "Popayán", tipo: "bodega", area: 100 }, datos, null);
+  assert.equal(r.ok, false);
+  assert.equal(r.usoFallback, true);
+  assert.equal(r.confianza, "baja");
+  assert.equal(r.fuenteDatos, "simulados");
+});
+
+test("guardas: ajustes NaN/null/faltantes no contaminan el estimado", () => {
+  const d = JSON.parse(JSON.stringify(datos));
+  d.ajustes.parqueadero = null;
+  d.ajustes.amoblado = "no-numero";
+  delete d.ajustes.mascotas;
+  d.ajustes.porEstrato = null;
+  const r = sim.estimar({ ...base, parqueadero: true, amoblado: true, mascotas: true, estrato: "6" }, d, null);
+  assert.equal(r.ok, true);
+  assert.ok(Number.isFinite(r.estimado) && r.estimado > 0);
+});
