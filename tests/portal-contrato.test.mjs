@@ -8,6 +8,7 @@ import { readFileSync } from "node:fs";
 const leer = (ruta) => readFileSync(new URL(`../${ruta}`, import.meta.url), "utf8");
 const index = leer("index.html");
 const simulador = leer("simulador.html");
+const styles = leer("styles.css");
 const sw = leer("service-worker.js");
 const manifest = JSON.parse(leer("manifest.webmanifest"));
 
@@ -67,4 +68,15 @@ test("SEO local: metadatos, schema, FAQ, robots y sitemap", () => {
   assert.match(robots, /Sitemap: https:\/\/efrainpop\.github\.io\/rocaic\/sitemap\.xml/);
   assert.match(sitemap, /simulador\.html/);
   assert.doesNotMatch(index, /\.netlify\/images/);
+});
+
+test("microinteracciones originales: feedback táctil, foco y movimiento reducido", () => {
+  assert.match(styles, /\.search-tab:active/);
+  assert.match(styles, /\.property-card:focus-within/);
+  assert.match(styles, /\.fav-button\.is-fav span/);
+  assert.match(styles, /\.ficha-dialog\[open\]/);
+  assert.match(styles, /@media \(hover: hover\) and \(pointer: fine\)/);
+  assert.match(styles, /@media \(prefers-reduced-motion: reduce\)[\s\S]*animation: none !important/);
+  assert.match(styles, /\.galeria-punto \{[^}]*width: 2\.75rem;[^}]*height: 2\.75rem;/s);
+  assert.doesNotMatch(styles, /openui\.lol|21ar\/open-ui/);
 });

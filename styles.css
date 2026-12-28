@@ -1060,3 +1060,111 @@ img { display: block; max-width: 100%; }
 .faq-list details { border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); padding: 1rem 1.1rem; }
 .faq-list summary { cursor: pointer; font-weight: 750; color: var(--navy); }
 .faq-list details p { margin-top: .65rem; color: var(--muted); }
+
+/* Microinteracciones originales ROCA: patrones generales de respuesta
+   inmediata, sin copiar pantallas, activos ni código de terceros.
+   Solo transform/opacity para no provocar trabajo de layout. */
+:root { --motion-fast: 160ms; --motion-medium: 240ms; --ease-out: cubic-bezier(.22, 1, .36, 1); }
+button, a, summary { -webkit-tap-highlight-color: transparent; }
+.search-tab, .quick-searches button, .tool-button, .fav-button,
+.galeria-flecha, .visita-controles button, .visita-miniatura,
+.ficha-cerrar, .install-app, .mobile-bar a {
+  transition: background-color var(--motion-fast) ease, border-color var(--motion-fast) ease,
+    color var(--motion-fast) ease, box-shadow var(--motion-fast) ease,
+    transform var(--motion-fast) var(--ease-out);
+}
+.search-tab:active, .quick-searches button:active, .tool-button:active,
+.fav-button:active, .visita-controles button:active, .ficha-cerrar:active,
+.install-app:active, .mobile-bar a:active { transform: scale(.97); }
+.galeria-flecha:active { transform: translateY(-50%) scale(.94); }
+.quick-searches { scrollbar-width: none; scroll-snap-type: x proximity; }
+.quick-searches::-webkit-scrollbar { display: none; }
+.quick-searches button { min-height: 2.75rem; scroll-snap-align: start; }
+.tool-button { min-height: 2.75rem; }
+.field input, .field select {
+  transition: border-color var(--motion-fast) ease, box-shadow var(--motion-fast) ease;
+}
+.field input:focus, .field select:focus {
+  border-color: var(--blue);
+  box-shadow: 0 0 0 3px rgb(53 82 140 / .18);
+  outline: none;
+}
+.property-card {
+  transition: transform var(--motion-medium) var(--ease-out),
+    box-shadow var(--motion-medium) ease, border-color var(--motion-medium) ease;
+  animation: roca-card-in var(--motion-medium) var(--ease-out) both;
+}
+.property-card:focus-within {
+  border-color: var(--blue);
+  box-shadow: 0 0 0 3px rgb(53 82 140 / .2), 0 14px 30px rgb(20 37 66 / .14);
+}
+.property-media { overflow: hidden; }
+.property-media img { transition: transform 360ms var(--ease-out); }
+@keyframes roca-card-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@media (hover: hover) and (pointer: fine) {
+  .property-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--blue-light);
+    box-shadow: 0 16px 34px rgb(20 37 66 / .15);
+  }
+  .property-card:hover .property-media img { transform: scale(1.025); }
+  .search-tab:not(.is-active):hover, .tool-button:not(.is-active):hover { border-color: var(--blue); color: var(--blue); }
+}
+.fav-button { width: 2.75rem; height: 2.75rem; }
+.fav-button span { display: inline-block; }
+.fav-button.is-fav span { animation: roca-fav-pop 280ms var(--ease-out); }
+@keyframes roca-fav-pop {
+  0% { transform: scale(.72); }
+  55% { transform: scale(1.22); }
+  100% { transform: scale(1); }
+}
+.ficha-dialog[open] { animation: roca-dialog-in var(--motion-medium) var(--ease-out); }
+.ficha-dialog::backdrop { animation: roca-backdrop-in var(--motion-medium) ease; }
+@keyframes roca-dialog-in {
+  from { opacity: 0; transform: translateY(10px) scale(.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes roca-backdrop-in { from { opacity: 0; } to { opacity: 1; } }
+.galeria-pista {
+  scroll-behavior: smooth;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+}
+.galeria-puntos { gap: .1rem; }
+.galeria-punto {
+  position: relative;
+  width: 2.75rem;
+  height: 2.75rem;
+  background: transparent;
+}
+.galeria-punto::before {
+  content: "";
+  position: absolute;
+  top: 50%; left: 50%;
+  width: .65rem; height: .65rem;
+  border-radius: 999px;
+  background: var(--line);
+  transform: translate(-50%, -50%);
+  transition: width var(--motion-medium) var(--ease-out), background-color var(--motion-fast) ease;
+}
+.galeria-punto.is-active { background: transparent; }
+.galeria-punto.is-active::before { width: 1.45rem; background: var(--blue); }
+.faq-list details { transition: border-color var(--motion-fast) ease, box-shadow var(--motion-fast) ease; }
+.faq-list details[open] { border-color: var(--blue-light); box-shadow: 0 10px 24px rgb(20 37 66 / .08); }
+.faq-list summary { min-height: 2.75rem; display: flex; align-items: center; }
+.mobile-bar a { min-height: 2.75rem; display: grid; place-items: center; }
+@media (forced-colors: active) {
+  .property-card:focus-within, .fav-button.is-fav { outline: 2px solid Highlight; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html, .galeria-pista { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .button:hover, .floating-whatsapp:hover, .property-card:hover,
+  .property-card:hover .property-media img { transform: none; }
+}
