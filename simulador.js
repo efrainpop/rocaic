@@ -3,7 +3,8 @@
 // Popayán se calibra primero con datos propios de ROCA (canon actual
 // confirmado 2026-12-26 manda sobre fichas históricas 2024) cuando
 // hay coincidencia suficiente; el resto sigue con datos SIMULADOS de
-// demostración. Estimación comercial, no avalúo.
+// demostración. ROCA solo está en Popayán: no se estiman otras ciudades.
+// Estimación comercial, no avalúo.
 (function (global) {
   "use strict";
 
@@ -15,7 +16,7 @@
     var errores = [];
     if (!entrada || typeof entrada !== "object") errores.push("Faltan los datos del inmueble.");
     entrada = entrada || {};
-    if (!entrada.ciudad) errores.push("Selecciona la ciudad o municipio.");
+    if (entrada.ciudad !== "Popayán") errores.push("El simulador de ROCA solo está disponible para Popayán.");
     if (!entrada.tipo) errores.push("Selecciona el tipo de inmueble.");
     var area = Number(entrada.area);
     if (!isFinite(area) || area <= 0) errores.push("El área debe ser mayor que 0 m².");
@@ -158,8 +159,8 @@
       return { baseM2: ciudad.baseM2[entrada.tipo], usoFallback: false,
         confianza: ciudad.confianza || "media", fuenteDatos: "simulados" };
     }
-    var region = (ciudad && ciudad.region) || entrada.region || "Otra";
-    var datosRegion = datos.regiones[region] || datos.regiones["Otra"];
+    var region = (ciudad && ciudad.region) || "Cauca";
+    var datosRegion = datos.regiones[region];
     return { baseM2: datosRegion.baseM2[entrada.tipo], usoFallback: true,
       confianza: "baja", fuenteDatos: "simulados" };
   }

@@ -41,11 +41,14 @@ test("estimar: local Popayán usa canon propio actual, no oferta vigente", () =>
   assert.match(r.indicadores.fuente, /sin disponibilidad/);
 });
 
-test("estimar: ciudad desconocida cae a fallback regional baja confianza", () => {
-  const r = sim.estimar({ ciudad: "Ciudad Inventada", tipo: "casa", area: 100, habitaciones: 3, banos: 2 }, datos, propios);
-  assert.equal(r.ok, true);
-  assert.equal(r.usoFallback, true);
-  assert.equal(r.confianza, "baja");
+test("solo Popayán: datos sin otras ciudades y otra ciudad se rechaza", () => {
+  assert.deepEqual(Object.keys(datos.ciudades), ["Popayán"]);
+  assert.deepEqual(Object.keys(datos.regiones), ["Cauca"]);
+  for (const ciudad of ["Bogotá", "Medellín", "Cali", "Cartagena", "Ciudad Inventada"]) {
+    const r = sim.estimar({ ciudad, tipo: "casa", area: 100, habitaciones: 3, banos: 2 }, datos, propios);
+    assert.equal(r.ok, false, ciudad);
+    assert.match(r.errores.join(" "), /solo está disponible para Popayán/);
+  }
 });
 
 test("estimar: tipo no soportado devuelve error, no excepción", () => {

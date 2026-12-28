@@ -1,38 +1,21 @@
 // DATOS SIMULADOS DE DEMOSTRACIÓN — NO son precios reales de mercado.
 // Estructura lista para reemplazar por una API autorizada futura:
-// cada ciudad trae precio base por m² (COP) por tipo de inmueble.
+// ROCA solo está en Popayán: único precio base por m² (COP) por tipo.
 // Cuando existan datos reales autorizados, sustituir este objeto por la
 // respuesta de la API manteniendo la misma forma.
 (function (global) {
   "use strict";
   var DATOS = {
-    version: "demo-1",
+    version: "popayan-1",
     simulados: true,
     moneda: "COP",
     // Precio base simulado por m²/mes según tipo. Valores de ejemplo.
     ciudades: {
-      "Bogotá":        { region: "Andina",  baseM2: { casa: 22000, apartamento: 26000, apartaestudio: 34000, local: 45000, habitacion: 38000 }, confianza: "media" },
-      "Medellín":      { region: "Andina",  baseM2: { casa: 20000, apartamento: 24000, apartaestudio: 31000, local: 42000, habitacion: 34000 }, confianza: "media" },
-      "Cali":          { region: "Andina",  baseM2: { casa: 15000, apartamento: 17500, apartaestudio: 23000, local: 32000, habitacion: 26000 }, confianza: "media" },
-      "Barranquilla":  { region: "Caribe",  baseM2: { casa: 14000, apartamento: 16500, apartaestudio: 22000, local: 30000, habitacion: 24000 }, confianza: "media" },
-      "Cartagena":     { region: "Caribe",  baseM2: { casa: 16000, apartamento: 20000, apartaestudio: 27000, local: 38000, habitacion: 30000 }, confianza: "media" },
-      "Bucaramanga":   { region: "Andina",  baseM2: { casa: 13000, apartamento: 15500, apartaestudio: 21000, local: 28000, habitacion: 23000 }, confianza: "media" },
-      "Popayán":       { region: "Cauca",   baseM2: { casa: 11000, apartamento: 13000, apartaestudio: 18000, local: 25000, habitacion: 20000 }, confianza: "media" },
-      "Santander de Quilichao": { region: "Cauca", baseM2: { casa: 8000, apartamento: 9500, apartaestudio: 13000, local: 18000, habitacion: 15000 }, confianza: "baja" },
-      "Piendamó":      { region: "Cauca",   baseM2: { casa: 7000, apartamento: 8500, apartaestudio: 11500, local: 16000, habitacion: 13000 }, confianza: "baja" },
-      "Timbío":        { region: "Cauca",   baseM2: { casa: 6500, apartamento: 8000, apartaestudio: 11000, local: 15000, habitacion: 12000 }, confianza: "baja" },
-      "Villa Rica":    { region: "Cauca",   baseM2: { casa: 7000, apartamento: 8500, apartaestudio: 11500, local: 16000, habitacion: 13000 }, confianza: "baja" },
-      "Puerto Tejada": { region: "Cauca",   baseM2: { casa: 7500, apartamento: 9000, apartaestudio: 12500, local: 17500, habitacion: 14500 }, confianza: "baja" },
-      "El Tambo":      { region: "Cauca",   baseM2: { casa: 6000, apartamento: 7500, apartaestudio: 10500, local: 14000, habitacion: 11500 }, confianza: "baja" },
-      "Silvia":        { region: "Cauca",   baseM2: { casa: 6500, apartamento: 8000, apartaestudio: 11000, local: 15000, habitacion: 12000 }, confianza: "baja" },
-      "Patía (El Bordo)": { region: "Cauca", baseM2: { casa: 6000, apartamento: 7500, apartaestudio: 10500, local: 14500, habitacion: 11500 }, confianza: "baja" }
+      "Popayán":       { region: "Cauca",   baseM2: { casa: 11000, apartamento: 13000, apartaestudio: 18000, local: 25000, habitacion: 20000 }, confianza: "media" }
     },
-    // Fallback geográfico: si la ciudad no está, se usa el promedio regional simulado.
+    // Referencia regional de Popayán/Cauca para tipos sin base directa.
     regiones: {
-      "Andina": { baseM2: { casa: 16000, apartamento: 19000, apartaestudio: 25000, local: 34000, habitacion: 28000 } },
-      "Caribe": { baseM2: { casa: 15000, apartamento: 18000, apartaestudio: 24500, local: 34000, habitacion: 27000 } },
-      "Cauca":  { baseM2: { casa: 7500,  apartamento: 9000,  apartaestudio: 12500, local: 17500, habitacion: 14500 } },
-      "Otra":   { baseM2: { casa: 12000, apartamento: 14500, apartaestudio: 20000, local: 27000, habitacion: 22000 } }
+      "Cauca":  { baseM2: { casa: 7500,  apartamento: 9000,  apartaestudio: 12500, local: 17500, habitacion: 14500 } }
     },
     // Ajustes simulados (fracción sobre el estimado).
     ajustes: {

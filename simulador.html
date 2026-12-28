@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Simulador de arriendo | ROCA Inmobiliaria &amp; Constructora</title>
-  <meta name="description" content="Simulador orientativo del canon de arriendo en Popayán, el Cauca y Colombia. Simulador basado en muestras de mercado en Popayán. Estimación comercial, no avalúo.">
+  <meta name="description" content="Simulador orientativo del canon de arriendo en Popayán. Simulador basado en muestras de mercado en Popayán. Estimación comercial, no avalúo.">
   <meta name="theme-color" content="#35528c">
   <link rel="icon" href="img/favicon-roca.png" type="image/png" sizes="64x64">
   <link rel="manifest" href="manifest.webmanifest">
@@ -22,21 +22,18 @@
   </header>
 
   <main>
-    <p class="aviso aviso-demo">Popayán: simulador basado en muestras de mercado en Popayán (agregados anonimizados) y referencias ROCA · Otras ciudades: datos simulados de demostración</p>
+    <p class="aviso aviso-demo">Simulador basado en muestras de mercado en Popayán (agregados anonimizados) y referencias ROCA · ROCA solo está en Popayán</p>
     <p class="aviso">Estimación comercial, no avalúo</p>
 
     <form id="formulario" novalidate>
-      <label>Ciudad o municipio
-        <select id="ciudad" required></select>
+      <label>Ciudad
+        <select id="ciudad" required><option value="Popayán" selected>Popayán</option></select>
       </label>
-      <label>Comuna (Popayán)
+      <label>Comuna
         <select id="comuna"><option value="">Todas las comunas</option></select>
       </label>
-      <label>Barrio (Popayán)
+      <label>Barrio
         <select id="barrio"><option value="">Todos los barrios</option></select>
-      </label>
-      <label>Zona o barrio (otra ciudad, opcional)
-        <input id="zona" type="text" placeholder="Ej.: Centro, Norte" autocomplete="off">
       </label>
       <label>Tipo de inmueble
         <select id="tipo" required>
@@ -96,12 +93,6 @@
   (function () {
     var datos = window.ROCA_DATOS_SIMULADOS;
     var select = document.getElementById("ciudad");
-    Object.keys(datos.ciudades).forEach(function (nombre) {
-      var op = document.createElement("option");
-      op.value = nombre; op.textContent = nombre;
-      if (nombre === "Popayán") op.selected = true;
-      select.appendChild(op);
-    });
 
     var barriosDatos = window.ROCA_BARRIOS_POPAYAN;
     var selComuna = document.getElementById("comuna");
@@ -142,7 +133,7 @@
       ev.preventDefault();
       var entrada = {
         ciudad: select.value,
-        zona: (select.value === "Popayán" && selBarrio.value) ? selBarrio.value : document.getElementById("zona").value.trim(),
+        zona: selBarrio.value,
         tipo: document.getElementById("tipo").value,
         area: Number(document.getElementById("area").value),
         habitaciones: Number(document.getElementById("habitaciones").value),
@@ -166,7 +157,7 @@
       document.getElementById("alto").textContent = pesos(r.alto);
       document.getElementById("confianza").textContent =
         r.ciudad + (r.zona ? " · " + r.zona : "") + " · Confianza " + r.confianza +
-        (r.usoFallback ? " (promedio regional de demostración)" : "") +
+        (r.usoFallback ? " (referencia regional de demostración)" : "") +
         " · Fuente: " + r.indicadores.fuente;
       document.getElementById("aviso-fuente").textContent =
         "Estimación comercial, no avalúo. Fuente: " + r.indicadores.fuente +
