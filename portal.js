@@ -1,5 +1,9 @@
 // Portal de inmuebles de ROCA: buscador, filtros, tarjetas y fichas.
-// Los datos viven en inmuebles.js (const INMUEBLES).
+// Datos: inmuebles.js (const INMUEBLES) como respaldo siempre. Si
+// supabase-config.js trae Project URL + clave anon/publishable, el
+// adaptador de solo lectura (supabase-adapter.js) reemplaza la lista
+// por los inmuebles 'disponible' de Supabase; sin config, con error
+// de red o sin filas, se queda el respaldo sin cambiar lo visible.
 (function () {
   "use strict";
 
@@ -10,6 +14,8 @@
   var count = document.getElementById("resultados-conteo");
   var empty = document.getElementById("resultados-vacio");
   if (!grid || typeof INMUEBLES === "undefined") return;
+
+  var datosInmuebles = INMUEBLES.slice();
 
   var filters = {
     operacion: "todos",
@@ -126,7 +132,7 @@
 
   function render() {
     var favs = favoritos();
-    var lista = ordenar(INMUEBLES.filter(coincide));
+    var lista = ordenar(datosInmuebles.filter(coincide));
     grid.innerHTML = lista.map(function (i) { return tarjeta(i, favs); }).join("");
     count.textContent = lista.length === 1
       ? "1 inmueble encontrado"
@@ -196,7 +202,7 @@
   document.addEventListener("click", function (evento) {
     var abrir = evento.target.closest("[data-abrir]");
     if (abrir) {
-      var inmueble = INMUEBLES.find(function (i) { return i.id === abrir.getAttribute("data-abrir"); });
+      var inmueble = datosInmuebles.find(function (i) { return i.id === abrir.getAttribute("data-abrir"); });
       if (inmueble) abrirFicha(inmueble);
       return;
     }
@@ -218,7 +224,7 @@
     var compartir = evento.target.closest("[data-compartir]");
     if (compartir) {
       var idC = compartir.getAttribute("data-compartir");
-      var inm = INMUEBLES.find(function (i) { return i.id === idC; });
+      var inm = datosInmuebles.find(function (i) { return i.id === idC; });
       var url = location.origin + location.pathname + "?inmueble=" + encodeURIComponent(idC);
       var aviso = document.getElementById("ficha-aviso");
       if (navigator.share) {
@@ -280,17 +286,24 @@
   var elBanos = document.getElementById("filtro-banos");
   var elAreaMin = document.getElementById("filtro-area-min");
 
-  var zonas = [];
-  INMUEBLES.forEach(function (i) {
-    if (zonas.indexOf(i.zona) === -1) zonas.push(i.zona);
-  });
-  zonas.sort();
-  zonas.forEach(function (zona) {
-    var opcion = document.createElement("option");
-    opcion.value = zona;
-    opcion.textContent = zona;
-    elZona.appendChild(opcion);
-  });
+  function reconstruirZonas() {
+    var zonas = [];
+    datosInmuebles.forEach(function (i) {
+      if (zonas.indexOf(i.zona) === -1) zonas.push(i.zona);
+    });
+    zonas.sort();
+    var seleccion = elZona.value;
+    elZona.querySelectorAll("option:not(:first-child)").forEach(function (o) { o.remove(); });
+    zonas.forEach(function (zona) {
+      var opcion = document.createElement("option");
+      opcion.value = zona;
+      opcion.textContent = zona;
+      elZona.appendChild(opcion);
+    });
+    elZona.value = zonas.indexOf(seleccion) !== -1 ? seleccion : "todas";
+    filters.zona = elZona.value;
+  }
+  reconstruirZonas();
 
   function sincronizarFiltros() {
     elOperacion.value = filters.operacion;
@@ -391,7 +404,24 @@
   var params = new URLSearchParams(location.search);
   var idUrl = params.get("inmueble");
   if (idUrl) {
-    var inicial = INMUEBLES.find(function (i) { return i.id === idUrl; });
+    var inicial = datosInmuebles.find(function (i) { return i.id === idUrl; });
     if (inicial) abrirFicha(inicial);
+  }
+
+  // Supabase (solo lectura) si hay configuración; si no, respaldo local.
+  if (window.ROCA_SUPABASE_ADAPTER && window.ROCA_SUPABASE_CONFIG) {
+    window.ROCA_SUPABASE_ADAPTER
+      .cargarDisponibles(window.ROCA_SUPABASE_CONFIG)
+      .then(function (remotos) {
+        if (!remotos || !remotos.length) return;
+        datosInmuebles = remotos;
+        reconstruirZonas();
+        render();
+        if (idUrl) {
+          var remoto = datosInmuebles.find(function (i) { return i.id === idUrl; });
+          if (remoto) abrirFicha(remoto);
+        }
+      })
+      .catch(function () { /* se queda el respaldo de inmuebles.js */ });
   }
 })();

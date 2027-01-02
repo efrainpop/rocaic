@@ -1,7 +1,7 @@
 // App instalable (PWA) de ROCA Inmobiliaria & Constructora, Popayán, Cauca.
 // Rutas relativas: sirve igual en GitHub Pages (/rocaic/) y en Netlify (raíz).
 // Al publicar cambios importantes, sube la versión de la caché.
-const CACHE = 'rocaic-2026-12-28-v22';
+const CACHE = 'rocaic-2027-01-02-v23';
 
 const APP_SHELL = [
   './',
@@ -9,6 +9,8 @@ const APP_SHELL = [
   'styles.css',
   'site.js',
   'inmuebles.js',
+  'supabase-config.js',
+  'supabase-adapter.js',
   'portal.js',
   'media.js',
   'visita-virtual.js',
